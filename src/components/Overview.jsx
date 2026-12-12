@@ -232,6 +232,7 @@ function ScheduleCard({ blocks, categories, nowMin, standalone = false }) {
             return (
               <div
                 key={b.id}
+                style={{ '--cat-color': color }}
                 className={[
                   styles.block,
                   isNow  ? styles.blockNow  : '',
@@ -243,9 +244,9 @@ function ScheduleCard({ blocks, categories, nowMin, standalone = false }) {
                   {formatMinutes(b.endMinutes, { compact: true })}
                 </div>
                 <div className={styles.blockBody}>
-                  <span className={styles.blockBar} style={{ background: color }} />
+                  <span className={styles.blockBar} />
                   <span className={styles.blockTitle}>{title}</span>
-                  {isNow && <span className={styles.nowPill}>Now</span>}
+                  {!standalone && isNow && <span className={styles.nowPill}>Now</span>}
                 </div>
               </div>
             )

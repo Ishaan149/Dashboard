@@ -112,3 +112,47 @@
 @media (prefers-reduced-motion: reduce) {
   .completion { transition: none; }
 }
+
+@media (min-width: 1024px) {
+  .page, .overviewRow { gap: 16px; }
+  .overviewRow { grid-template-columns: minmax(300px, 2.8fr) repeat(2, minmax(175px, 1fr)); }
+  .addRow .addBtn {
+    background: var(--lavender);
+    border-color: transparent;
+    color: var(--on-lavender);
+  }
+  .addRow .addBtn:hover:not(:disabled) { background: color-mix(in srgb, var(--lavender) 82%, white); }
+  .completion.complete {
+    background: var(--chrome-accent);
+    border-color: transparent;
+    color: var(--on-lime);
+  }
+  .completion.complete:hover {
+    background: color-mix(in srgb, var(--chrome-accent) 82%, white);
+    border-color: transparent;
+  }
+  .summary { position: relative; }
+  .summary::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    width: clamp(44px, 24%, 68px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(var(--chrome-accent) var(--progress), var(--glass-hover) 0);
+    mask: radial-gradient(closest-side, transparent 73%, black 76%);
+  }
+  .summary strong { font-size: 32px; letter-spacing: -.03em; }
+  .summary small, .metrics { color: var(--ink-2); }
+  .summary small { font-size: 12px; }
+  .metrics, .metrics b { font-size: 11px; }
+  .metrics b { color: var(--ink); }
+  .sectionHeader h2 { font-size: 18px; }
+  .grid thead th { font-size: 12px; }
+  .grid thead .todayColumn { background: var(--lavender); }
+  .grid thead .todayColumn, .grid thead .todayColumn small { color: var(--on-lavender); }
+  .grid td.todayColumn { background: color-mix(in srgb, var(--lavender) 8%, var(--chrome-surface)); }
+  .grid tbody tr:last-child .actionMenu { top: auto; bottom: calc(100% + 4px); }
+  .grid tbody tr:only-child .actionMenu { bottom: -12px; }
+  .actionMenu button { font-size: 13px; }
+}

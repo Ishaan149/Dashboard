@@ -192,20 +192,9 @@
     background: color-mix(in srgb, var(--theme-foreground) 7%, transparent);
     color: var(--ink);
   }
-  .rail .navItem.active[data-view="overview"] {
-    background: #c5f45f;
-    color: #171b0f;
-  }
-  .rail .navItem.active[data-view="overview"] .icon { color: #171b0f; }
-  .rail .navItem.active .icon svg { visibility: hidden; }
-  .rail .navItem.active[data-view="overview"] .icon svg { visibility: visible; }
-  .rail .navItem.active[data-view="overview"] .icon::after { content: none; }
-  .rail .navItem.active .icon::after {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+  .rail .navItem.active {
     background: var(--chrome-accent);
+    color: var(--on-lime);
   }
+  .rail .navItem.active .icon { color: inherit; }
 }

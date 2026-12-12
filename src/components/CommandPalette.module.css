@@ -132,3 +132,18 @@
   .backdrop { background: Canvas; }
   .palette, .option, .field input, .field textarea, .selectTrigger, .selectMenu { border-color: CanvasText; }
 }
+
+@media (min-width: 1024px) {
+  .palette { border-radius: 24px; }
+  .optionActive, .optionActive:hover {
+    background: var(--lavender);
+    color: var(--on-lavender);
+  }
+  .optionActive .optionIcon {
+    background: rgb(33 24 46 / 10%);
+    border-color: transparent;
+    color: inherit;
+  }
+  .formIntro > svg, .selectCheck { color: var(--lime); }
+  .groupLabel, .paletteFooter { font-size: 11px; }
+}

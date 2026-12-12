@@ -11,7 +11,7 @@ function getLegacyCreatedAt(logs, todayKey) {
 function makeHabitId(habits) { let id = Date.now(); const ids = new Set(habits.map(habit => habit.id)); while (ids.has(id)) id += 1; return id }
 function Summary({ label, summary }) {
   return (
-    <div className={styles.summary}>
+    <div className={styles.summary} style={{ '--progress': `${summary.percentage ?? 0}%` }}>
       <span>{label}</span>
       <strong>{summary.percentage === null ? '—' : `${summary.percentage}%`}</strong>
       <small>{summary.eligible ? `${summary.completed}/${summary.eligible} complete` : 'No eligible days'}</small>

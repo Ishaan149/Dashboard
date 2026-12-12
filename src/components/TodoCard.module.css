@@ -240,7 +240,39 @@
 
 .page :is(button, input):focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
 
+.pending { display: none; }
+
 @media (min-width: 1024px) {
+  .page { --todo-accent: var(--chrome-accent); }
+  .page, .supportGrid { gap: 16px; }
+  .supportBody { min-height: 132px; }
+  .dayColumn { min-height: clamp(260px, 31vh, 340px); }
+  .seriesRow { padding-right: 24px; }
+  .supportGrid > div > :first-child { padding-inline: 10px; }
+  .pending {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--lavender);
+    color: var(--on-lavender);
+    font-size: 12px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  .weekControls .todayButton, .newSeriesButton, .newSeriesButton:hover {
+    background: var(--lavender);
+    color: var(--on-lavender);
+  }
+  .page .addForm button, .saveButton, .weekdayControls .weekdaySelected {
+    background: var(--todo-accent);
+    color: var(--on-lime);
+  }
+  .page .addForm button:hover, .saveButton:hover:enabled { background: color-mix(in srgb, var(--todo-accent) 80%, white); }
+  .weekControls .todayButton:hover, .newSeriesButton:hover, .weekdayControls .weekdaySelected:hover { filter: brightness(1.1); }
+  .page .dayBody .addForm { margin-top: auto; flex-wrap: wrap; }
+  .page .dayBody .addForm input { flex-basis: 80px; }
+  .page .dayBody .addForm button { min-height: 30px; flex-grow: 1; }
+
   .page > :is(:first-child, :last-child) > :first-child > p,
   .supportGrid > div > :first-child > p,
   .page > :last-child button[aria-expanded] > span {
@@ -304,7 +336,8 @@
     font-size: 12px;
   }
 
-  .folderRow, .seriesRow { min-height: 42px; padding-inline: 10px; }
+  .folderRow, .seriesRow { min-height: 42px; padding-left: 10px; }
+  .folderRow { padding-right: 10px; }
 
   .folderName, .seriesTitle { font-size: 14px; }
 
@@ -331,6 +364,11 @@
   .validation, .dropHint { font-size: 12px; }
 
   .emptySeries { padding-block: 22px; font-size: 13px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .dayHeader { flex-direction: column; gap: 2px; }
+  .dayBody { padding-inline: 3px; }
 }
 
 @media (max-width: 900px) {

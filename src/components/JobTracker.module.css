@@ -134,3 +134,23 @@
   .stat { padding-inline: 7px; }
   .stat strong { font-size: 22px; }
 }
+
+@media (min-width: 1024px) {
+  .page, .lowerGrid { gap: 16px; }
+  .sectionEyebrow, .groupHeading, .panelHeading { font-size: 18px; line-height: 1.25; }
+  .summaryGrid { align-items: center; gap: 12px; }
+  .stat { padding-inline: 16px; gap: 6px; }
+  .stat strong { font-size: 32px; }
+  .stat span { color: var(--ink-2); font-weight: 700; }
+  .stat:first-child {
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--lavender);
+  }
+  .stat:first-child :is(strong, span) { color: var(--on-lavender); }
+  .countButton svg { width: 18px; height: 18px; stroke-width: 2; }
+  .dateNavText, .historyItem, .noteArea { font-size: 14px; }
+  .historyItem strong { color: var(--lavender); }
+  .noteArea { padding: 14px; line-height: 1.65; }
+}

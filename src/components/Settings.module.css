@@ -175,3 +175,20 @@
   .presetSelected { outline: 3px solid Highlight; }
   .checkmark { color: CanvasText; }
 }
+
+@media (min-width: 1024px) {
+  .eyebrow { color: var(--lavender); }
+  .presetGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .presetCard { padding: 10px; }
+  .presetSelected, .presetSelected:hover {
+    border-color: var(--chrome-accent);
+    background: color-mix(in srgb, var(--chrome-accent) 8%, var(--settings-inset));
+  }
+  .presetSelected .checkmark { background: var(--chrome-accent); color: var(--on-lime); }
+  .presetCard:first-child .preview { --preview-fill: var(--lime); }
+  .preview { --preview-fill: var(--preview-accent); }
+  .previewRail span { background: var(--preview-fill); width: 100%; height: 7px; }
+  .previewCards span:first-child { border: none; background: var(--preview-fill); }
+  .previewCards span:last-child { background: var(--lavender); }
+  .keys kbd:last-child { color: var(--lavender); }
+}

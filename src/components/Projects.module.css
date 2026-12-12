@@ -269,3 +269,66 @@
   background: var(--glass-hover);
   color: var(--ink);
 }
+
+@media (min-width: 1024px) {
+  .statusViews > button[aria-pressed="true"], .statusViews > button[aria-pressed="true"]:hover:not(:disabled) {
+    background: var(--lavender);
+    color: var(--on-lavender);
+    border-color: transparent;
+  }
+  .collectionEmpty button, .collectionActions .primaryAction, .form .primaryAction,
+  .noteIndex .addNoteButton, .tasks .addTask button:enabled {
+    background: var(--chrome-accent, var(--lime));
+    color: var(--on-lime);
+    border-color: transparent;
+  }
+  .collectionEmpty button:hover:not(:disabled), .collectionActions .primaryAction:hover:not(:disabled), .form .primaryAction:hover:not(:disabled),
+  .noteIndex .addNoteButton:hover, .tasks .addTask button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--chrome-accent, var(--lime)) 82%, white);
+    border-color: transparent;
+    color: var(--on-lime);
+  }
+  .cards, .workspace { gap: 16px; }
+  .card, .detailPage, .iconPicker {
+    --tile: color-mix(in srgb, var(--project-color, var(--lavender)) 72%, white);
+  }
+  @supports (color: oklch(from red l c h)) {
+    .card, .detailPage, .iconPicker {
+      --tile: oklch(from var(--project-color, var(--lavender)) clamp(.77, l, .88) min(.18, c * 1.4) h);
+    }
+  }
+  .iconTile, .iconChoices button[aria-pressed="true"] {
+    background: var(--tile);
+    border-color: transparent;
+    color: #17131e;
+  }
+  .category::before { content: none; }
+  .detailPage .description { font-size: 14px; }
+  .notesHeading h3, .tasks .panelHeading h3 { font-size: 17px; }
+  .panelCount, .notesCount {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--chrome-accent);
+    color: var(--on-lime);
+    font-size: 11px;
+    font-weight: 750;
+  }
+  .notesCount { background: var(--tile); }
+  .noteIndex button[aria-current="true"] { background: var(--tile); border-color: transparent; }
+  .noteIndex button[aria-current="true"] span { color: #17131e; }
+  .taskRow .taskCheck input:checked {
+    display: grid;
+    place-items: center;
+    background: var(--chrome-accent);
+    border-color: transparent;
+  }
+  .taskRow .taskCheck input:checked::after {
+    content: '';
+    width: 7px;
+    height: 4px;
+    border: solid var(--on-lime);
+    border-width: 0 0 1.5px 1.5px;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  .taskRow .taskName, .addTask input { font-size: 13px; }
+}

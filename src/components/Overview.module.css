@@ -94,7 +94,7 @@
   font-style: italic;
   text-wrap: balance;
 }
-.quoteMark { color: #c5f45f; font-size: 1.45em; line-height: 0; margin-right: 3px; }
+.quoteMark { color: var(--lime); font-size: 1.45em; line-height: 0; margin-right: 3px; }
 .quoteAuthor {
   margin-top: 10px;
   color: var(--ink-2);
@@ -174,9 +174,9 @@
 }
 
 .taskDone .check {
-  background: #c5f45f;
-  border-color: #c5f45f;
-  color: #171b0f;
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--on-lime);
   border-radius: 50%;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .habitsCard {
-  --habit-accent: #c5f45f;
+  --habit-accent: var(--lime);
 }
 
 .habitRow {
@@ -251,11 +251,11 @@
   border: 1.5px solid var(--ink-2);
   border-radius: 50%;
 }
-.habitDone { background: var(--habit-accent); border-color: var(--habit-accent); color: #171b0f; }
-.habitDone .hname { color: #171b0f; }
+.habitDone { background: var(--habit-accent); border-color: var(--habit-accent); color: var(--on-lime); }
+.habitDone .hname { color: var(--on-lime); }
 .habitDone .habitStatus {
-  background: #171b0f;
-  border-color: #171b0f;
+  background: var(--on-lime);
+  border-color: var(--on-lime);
   color: var(--habit-accent);
 }
 .hname {
@@ -296,6 +296,7 @@
 }
 
 .block {
+  composes: colors from './ScheduleBlock.module.css';
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   gap: 10px;
@@ -328,6 +329,7 @@
 }
 
 .blockBar {
+  background: var(--cat-color);
   width: 6px;
   align-self: stretch;
   border-radius: 3px;
@@ -440,14 +442,14 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.taskBadge { background: #c5f45f; }
+.taskBadge { background: var(--lime); }
 .blockTitle, .taskTitle { white-space: normal; overflow-wrap: anywhere; }
 .blockNow {
   margin-inline: -10px;
   padding-inline: 10px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
-  outline: 1px solid #c5f45f;
+  outline: 1px solid var(--lime);
   outline-offset: -1px;
 }
 .task + .task { border-top: 1px solid var(--border); }
@@ -493,13 +495,19 @@
   .desktopMiddle > .card { min-width: 0; }
   .desktopMiddle .brainCard { padding: 8px; }
   .desktopMiddle .brainArea { border-radius: 16px; }
+  .desktopMiddle .brainArea:focus-visible {
+    border-color: var(--border-hi);
+    outline: none;
+    box-shadow: none;
+  }
   .desktopTop .supportWidgets { grid-area: auto; align-items: stretch; }
   .desktopSidebar .block { grid-template-columns: 72px minmax(0, 1fr); }
+  .desktopSidebar .blockBar { background: var(--block-accent); }
   .desktopSidebar .blockNow {
     background: color-mix(in srgb, var(--theme-foreground) 8%, var(--chrome-surface));
     outline: none;
   }
-  .desktopSidebar .blockPast { opacity: .7; }
+  .desktopSidebar .blockPast :is(.blockTime, .blockTitle) { opacity: .7; }
   .desktopSidebar .blockPast .blockTime { color: var(--ink-2); }
   .desktopHabits { min-width: 0; }
   .desktopHabits .habitsCard { padding: 12px; }
@@ -517,7 +525,7 @@
   .desktopHabits .hname { text-align: center; }
   .desktopHabits .habitStatus { display: none; }
   .desktopHabits .habitSymbol { display: block; width: 16px; height: 16px; flex: 0 0 16px; color: var(--ink-2); }
-  .desktopHabits .habitDone .habitSymbol { color: #171b0f; }
+  .desktopHabits .habitDone .habitSymbol { color: var(--on-lime); }
   .desktopHabits .habitRow {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

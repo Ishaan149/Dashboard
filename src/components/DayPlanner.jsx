@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useSyncedStorage } from '../hooks/useSyncedStorage'
 import TimeBlock from './TimeBlock'
+import { plannerColumns } from './plannerLayout'
 import BlockEditPanel from './BlockEditPanel'
 import { DEFAULT_CATEGORIES } from '../data/categories'
 import { formatMinutes, getScheduleMinutes } from '../utils/time'
@@ -91,6 +92,7 @@ export default function DayPlanner() {
     }))
   }, [settings.startHour, settings.endHour, setBlocks])
 
+  const positions = plannerColumns(blocks)
   const selectedBlock = blocks.find(b => b.id === selectedId) ?? null
 
   const [nowMinutes, setNowMinutes] = useState(() => getScheduleMinutes(settings.endHour))
@@ -287,6 +289,7 @@ export default function DayPlanner() {
               <TimeBlock
                 key={block.id}
                 block={block}
+                position={positions.get(block.id)}
                 categories={categories}
                 isSelected={block.id === selectedId}
                 onResizeStart={handleResizeStart}

@@ -47,6 +47,18 @@ beforeEach(() => {
 })
 afterEach(() => { act(() => root.unmount()); container.remove() })
 
+it('counts only pending tasks, including tasks inside collapsed folders', () => {
+  const counts = () => [...container.querySelectorAll(`.${styles.pending}`)].map(badge => badge.textContent)
+  expect(counts()).toEqual(['2 pending', '0 pending'])
+  const data = transfer()
+  drag(row('Alpha'), 'dragstart', data)
+  drag(folderRow('Projects'), 'drop', data)
+  act(() => container.querySelector('[aria-label="Collapse Projects"]').click())
+  expect(counts()).toEqual(['1 pending', '1 pending'])
+  act(() => container.querySelector('[aria-label="Mark Beta complete"]').click())
+  expect(counts()).toEqual(['0 pending', '1 pending'])
+})
+
 describe('To-do drag feedback and placement', () => {
   it('keeps the insertion marker within a row and clears it when the pointer leaves', () => {
     const data = transfer(); const target = row('Beta')

@@ -34,7 +34,7 @@
 .shell[data-default-theme="true"] {
   --chrome-canvas: #0b0b0d;
   --chrome-surface: #151517;
-  --chrome-accent: #c5f45f;
+  --chrome-accent: var(--lime);
 }
 
 .frame {
@@ -105,10 +105,10 @@
   height: 46px;
   display: grid;
   place-items: center;
-  border: 1px solid #c5f45f;
+  border: 1px solid var(--lime);
   border-radius: 50%;
-  background: #c5f45f;
-  color: #171b0f;
+  background: var(--lime);
+  color: var(--on-lime);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
   cursor: pointer;
   z-index: calc(var(--z-nav) + 1);

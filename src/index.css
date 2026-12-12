@@ -25,6 +25,10 @@
   --surface-solid: color-mix(in srgb, var(--theme-foreground) 4%, var(--theme-background));
   --surface-raised: color-mix(in srgb, var(--theme-foreground) 6%, var(--theme-background));
   --overlay: color-mix(in srgb, black 68%, transparent);
+  --lime:        #c5f45f;
+  --on-lime:     #171b0f;
+  --lavender:    #c6affa;
+  --on-lavender: #21182e;
   --green:       #30d158;
   --green-glow:  rgba(48,209,88,0.3);
   --danger:      #ff453a;

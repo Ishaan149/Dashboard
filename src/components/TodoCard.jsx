@@ -190,6 +190,11 @@ function DropList({ className = '', location, dragging, dragTarget, setDragTarge
   )
 }
 
+function PendingCount({ tasks }) {
+  const pending = tasks.flatMap(task => task.isFolder ? task.items ?? [] : task).filter(task => !task.done)
+  return <span className={styles.pending}>{pending.length} pending</span>
+}
+
 export default function TodoCard() {
   const [dailyTasks, setDailyTasks] = useSyncedStorage('todos-daily', {})
   const [weekTasks, setWeekTasks] = useSyncedStorage('todos-thisweek', [])
@@ -554,14 +559,14 @@ export default function TodoCard() {
       </Card>
 
       <div className={styles.supportGrid}>
-        <Card title="This Week">
+        <Card title="This Week" action={<PendingCount tasks={weekTasks} />}>
           <DropList className={styles.supportBody} location={{ type: 'week' }} dragging={dragging} dragTarget={dragTarget} setDragTarget={setDragTarget} empty={weekTasks.length === 0} onDropAtEnd={dropAtEnd}>
             <ul className={styles.list}>{orderByCompletion(weekTasks).map(task => renderTask(task, { type: 'week' }))}</ul>
             <AddTask onAdd={text => addTask({ type: 'week' }, text)} />
           </DropList>
         </Card>
 
-        <Card title="Long Term">
+        <Card title="Long Term" action={<PendingCount tasks={longTasks} />}>
           <DropList className={styles.supportBody} location={{ type: 'long', folderId: null }} dragging={dragging} dragTarget={dragTarget} setDragTarget={setDragTarget} empty={longTasks.length === 0} onDropAtEnd={dropAtEnd}>
             <ul className={styles.list}>{renderLongItems()}</ul>
             <div className={styles.longActions}>

@@ -232,7 +232,7 @@
   --surface-raised: #e1d4ff;
   --focus-color: #31233e;
   --focus-ring: 0 0 0 3px rgba(49, 35, 62, .3);
-  background: #c6affa;
+  background: var(--lavender);
   border-color: transparent;
 }
 .clockCard .digits { font-size: clamp(42px, 4.3vw, 64px); }

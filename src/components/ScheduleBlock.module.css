@@ -1,0 +1,8 @@
+.colors {
+  --block-accent: var(--cat-color);
+  --block-fill: color-mix(in srgb, var(--block-accent) 42%, #151517);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .colors { --block-accent: oklch(from var(--cat-color) .78 min(.16, c * 1.5) h); }
+}

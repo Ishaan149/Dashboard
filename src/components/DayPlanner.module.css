@@ -477,15 +477,43 @@
 .deleteBtn:hover { background: rgba(239,68,68,0.10); }
 
 .timeBlock {
-  background: color-mix(in srgb, var(--cat-color) 13%, transparent);
-  border-radius: 6px;
+  composes: colors from './ScheduleBlock.module.css';
+  position: absolute;
+  left: 68px;
+  right: 12px;
+  z-index: 1;
+  min-height: 20px;
+  padding: 4px 8px;
+  cursor: grab;
+  overflow: hidden;
+  user-select: none;
   outline-offset: 1px;
 }
-
-.timeBlockSelected { outline: 2px solid var(--cat-color); }
-.timeBlockStripe { background: var(--cat-color); }
-.timeBlockLabel { color: #e2e8f0; }
-.timeBlockGrip { background: color-mix(in srgb, var(--cat-color) 40%, transparent); }
+.timeBlockSelected { z-index: 2; outline: 2px solid var(--cat-color); }
+.timeBlockStripe { position: absolute; inset: 0 auto 0 0; width: 3px; }
+.timeBlockContent {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0 0 5px;
+}
+.timeBlockLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.timeBlockRange { display: none; }
+.resizeHandle {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  cursor: ns-resize;
+  display: grid;
+  place-items: center;
+}
+.timeBlockGrip { width: 24px; height: 2px; border-radius: 1px; }
 
 .root {
   --planner-inset: color-mix(in srgb, var(--chrome-canvas) 68%, var(--chrome-surface));
@@ -586,10 +614,95 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat-color) 23%, var(--chrome-surface));
 }
 
-.timeBlock:hover { background: color-mix(in srgb, var(--cat-color) 15%, var(--planner-inset)); }
+@media (width < 1024px) {
+  .timeBlock:hover { background: color-mix(in srgb, var(--cat-color) 15%, var(--planner-inset)); }
+}
 .timeBlockSelected {
   outline-color: color-mix(in srgb, var(--cat-color) 65%, var(--ink-3));
 }
 .timeBlockStripe { background: color-mix(in srgb, var(--cat-color) 78%, var(--chrome-surface)); }
 .timeBlockLabel { color: var(--ink); }
 .timeBlockGrip { background: color-mix(in srgb, var(--ink) 34%, transparent); }
+
+@media (min-width: 1024px) {
+  .body { gap: 16px; }
+  .rangeButton, .clearBtn { height: 36px; padding-inline: 14px; font-size: 13px; font-weight: 650; }
+  .rangeButton, .rangeButton:hover, .rangeButton[aria-expanded="true"] {
+    background: var(--lavender);
+    color: var(--on-lavender);
+    border-color: transparent;
+  }
+  .rangeButton:hover { filter: brightness(1.08); }
+  .rangeButton :is(.toolbarIcon, .nextDayLabel, .chevron) { color: inherit; }
+  .applyBtn, .addCatBtn {
+    background: var(--chrome-accent);
+    color: var(--on-lime);
+    font-weight: 700;
+    min-height: 32px;
+  }
+  .applyBtn:hover:not(:disabled), .addCatBtn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--chrome-accent) 82%, white);
+  }
+  .panelTitle { font-size: 17px; font-weight: 700; }
+  .fieldLabel { color: var(--ink-2); font-weight: 650; margin-bottom: 0; }
+  .fieldSelect { color-scheme: dark; min-height: 34px; }
+  .catBtn { min-height: 30px; max-width: 100%; overflow-wrap: anywhere; font-weight: 650; }
+  .catDot { width: 9px; height: 9px; }
+  .catRemove { flex: none; }
+  .catBtnActive .catRemove { color: inherit; }
+  .catBtnActive .catRemove:hover { color: #8a1414; }
+  .catBtnActive .catDot { box-shadow: 0 0 0 1px currentColor; }
+  .timelineWrap { padding-top: 20px; }
+  .hourRow { transform: translateY(-8px); }
+  .hourLabel { color: var(--ink-2); font-size: 12px; line-height: 16px; padding-top: 0; }
+  .nowLine { z-index: 1; background: #ff766b; }
+  .nowDot { background: inherit; }
+
+  .catBtnActive, .catBtnActive:hover {
+    background: color-mix(in srgb, var(--cat-color) 65%, white);
+    background: oklch(from var(--cat-color) clamp(.79, l, .87) min(.17, c * 1.5) h);
+    color: #16141c;
+    border-color: transparent;
+  }
+  .timeBlock {
+    background: var(--block-fill);
+    color: #fff;
+    min-height: 0;
+    padding: 0 14px;
+    border-radius: 12px;
+    border-block: 1px solid var(--chrome-surface);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    container-type: inline-size;
+  }
+  .timeBlock[data-overlap="true"] {
+    --column-width: calc((100% - 68px - 12px + 6px) / var(--columns));
+    left: calc(68px + var(--column) * var(--column-width));
+    width: calc(var(--column-width) - 6px);
+    right: auto;
+  }
+  .timeBlock:hover { filter: brightness(1.05); }
+  .timeBlock:active { cursor: grabbing; }
+  .timeBlockSelected { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .timeBlockStripe { width: 4px; background: var(--block-accent); }
+  .timeBlockContent { min-width: 0; width: 100%; padding: 0; gap: 12px; justify-content: space-between; }
+  .timeBlockLabel { color: inherit; font-size: 15px; font-weight: 750; }
+  .timeBlockRange {
+    flex: none;
+    display: block;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .timeBlockGrip { background: rgb(255 255 255 / 36%); }
+  @container (width < 265px) {
+    .timeBlockRange { display: none; }
+  }
+  .timeBlock[data-short="true"] { border-radius: 6px; padding-inline: 10px; }
+  .timeBlock[data-short="true"] :is(.timeBlockLabel, .timeBlockRange) { font-size: 11px; line-height: 1; }
+  .timeBlock[data-short="true"] .resizeHandle { height: 4px; }
+  .timeBlock[data-short="true"] .timeBlockGrip { display: none; }
+  .timeBlock[data-short="true"] .resizeHandle:hover .timeBlockGrip { display: block; }
+}
