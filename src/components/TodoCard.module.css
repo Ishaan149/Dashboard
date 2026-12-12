@@ -1,4 +1,11 @@
-.page { display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+.page {
+  --todo-inset: color-mix(in srgb, var(--chrome-canvas) 62%, var(--chrome-surface));
+  --todo-accent: color-mix(in srgb, var(--chrome-accent) 48%, var(--ink-2));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 8px;
+}
 .page > :first-child { padding-top: 12px; }
 
 .weekControls { display: flex; align-items: center; gap: 6px; }
@@ -90,6 +97,241 @@
 .saveButton { border: 0; background: var(--accent); color: var(--accent-contrast); }
 .saveButton:disabled { opacity: .38; cursor: not-allowed; }
 .emptySeries { color: var(--ink-3); font-size: 10px; text-align: center; padding: 20px 8px; }
+
+.page > :is(:first-child, :last-child),
+.supportGrid > div {
+  border-color: var(--border);
+  border-radius: 24px;
+  background: var(--chrome-surface);
+  backdrop-filter: none;
+}
+
+.page > :is(:first-child, :last-child)::after,
+.supportGrid > div::after {
+  content: none;
+}
+
+.page > :is(:first-child, :last-child) > :first-child > p,
+.supportGrid > div > :first-child > p,
+.page > :last-child button[aria-expanded] > span {
+  color: var(--ink);
+}
+
+.page > :last-child:has(button[aria-expanded="false"]) { border-radius: 14px; }
+
+.weekControls .range { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.weekControls button,
+.newSeriesButton,
+.weekdayControls button,
+.secondaryButton {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--ink-2);
+}
+
+.weekControls button:hover,
+.newSeriesButton:hover,
+.weekdayControls button:hover,
+.secondaryButton:hover {
+  border-color: var(--border-hi);
+  background: var(--glass-hover);
+  color: var(--ink);
+}
+
+.dayColumn { border-radius: 14px; background: var(--todo-inset); }
+
+.dayColumn:has(.todayDayName) { border-color: color-mix(in srgb, var(--todo-accent) 46%, transparent); }
+
+.dayHeader { background: var(--glass); }
+
+.dayColumn:has(.todayDayName) .dayHeader { background: color-mix(in srgb, var(--todo-accent) 9%, var(--todo-inset)); }
+
+.todayDayName { color: var(--todo-accent); }
+
+.dayDate { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.page .task { border-radius: 10px; }
+
+.page .task:hover, .page .task:focus-within { background: var(--glass-hover); }
+
+.page .checkbox { border-color: color-mix(in srgb, var(--theme-foreground) 40%, transparent); }
+
+.page .checkbox:hover, .page .checkbox:focus-visible { border-color: var(--ink-2); }
+
+.page .done .checkbox {
+  display: grid;
+  place-items: center;
+  border-color: var(--todo-accent);
+  background: var(--todo-accent);
+}
+
+.page .done .checkbox::after {
+  content: '';
+  width: 7px;
+  height: 4px;
+  border: solid var(--chrome-canvas);
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.page .taskText { color: var(--ink); }
+
+.page .done .taskText { color: var(--ink-3); }
+
+.page .taskDragOver { box-shadow: 0 -2px 0 var(--todo-accent); }
+
+.page .taskDragAfter { box-shadow: 0 2px 0 var(--todo-accent); }
+
+.dropZoneActive {
+  border-radius: 12px;
+  outline-color: var(--todo-accent);
+  background: color-mix(in srgb, var(--todo-accent) 6%, transparent);
+}
+
+.addTaskTrigger, .addFolder {
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--ink-2);
+}
+
+.addTaskTrigger:hover, .addFolder:hover {
+  border-color: var(--border-hi);
+  background: var(--glass-hover);
+  color: var(--ink);
+}
+
+.page .addForm input, .seriesForm input { border-radius: 12px; background: var(--todo-inset); }
+
+.page .addForm button, .saveButton {
+  border-radius: 12px;
+  background: var(--glass-hover);
+  color: var(--ink);
+}
+
+.page .addForm button:hover, .saveButton:hover:enabled { background: var(--border-hi); }
+
+.folderRow, .seriesRow { border-radius: 12px; background: var(--todo-inset); }
+
+.folderDragOver { border-color: var(--todo-accent); background: color-mix(in srgb, var(--todo-accent) 8%, var(--todo-inset)); }
+
+.folderName, .seriesTitle { color: var(--ink); }
+
+.folderCount, .seriesSchedule { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.seriesDragHandle { color: var(--ink-2); }
+
+.seriesAction { color: var(--ink-2); }
+
+.seriesAction:hover, .seriesAction:focus-visible { color: var(--ink); }
+
+.archiveAction:hover, .archiveAction:focus-visible { color: var(--danger); }
+
+.seriesForm { border-radius: 14px; background: var(--todo-inset); }
+
+.weekdayControls .weekdaySelected {
+  border-color: var(--todo-accent);
+  background: color-mix(in srgb, var(--todo-accent) 12%, var(--todo-inset));
+  color: var(--todo-accent);
+}
+
+.emptySeries { color: var(--ink-2); }
+
+.page :is(button, input):focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+
+@media (min-width: 1024px) {
+  .page > :is(:first-child, :last-child) > :first-child > p,
+  .supportGrid > div > :first-child > p,
+  .page > :last-child button[aria-expanded] > span {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-transform: none;
+  }
+
+  .page > :last-child button[aria-expanded] { padding-block: 4px; }
+
+  .weekControls .range { font-size: 13px; }
+
+  .weekControls button { font-size: 17px; }
+
+  .weekControls .todayButton { font-size: 12px; }
+
+  .newSeriesButton { padding-inline: 12px; font-size: 12px; }
+
+  .dayHeader { align-items: center; }
+
+  .dayName { font-size: 14px; letter-spacing: 0; }
+
+  .dayDate { font-size: 11px; }
+
+  .page .task {
+    min-height: 36px;
+    gap: 7px;
+    padding: 7px 5px;
+  }
+
+  .page .task + .task { border-top: 1px solid var(--border); }
+
+  .page .checkbox {
+    width: 17px;
+    height: 17px;
+    border-width: 1.5px;
+  }
+
+  .page .taskText { font-size: 13px; line-height: 1.35; }
+
+  .supportBody .task { min-height: 40px; padding-inline: 8px; }
+
+  .addTaskTrigger, .addFolder {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .compactTrigger { min-height: 31px; padding-inline: 7px; }
+
+  .page .addForm, .seriesForm { gap: 6px; }
+
+  .page .addForm input, .seriesForm input { min-height: 34px; font-size: 13px; }
+
+  .page .addForm button, .saveButton {
+    padding: 0 9px;
+    border: 1px solid var(--border-hi);
+    font-size: 12px;
+  }
+
+  .folderRow, .seriesRow { min-height: 42px; padding-inline: 10px; }
+
+  .folderName, .seriesTitle { font-size: 14px; }
+
+  .folderCount, .seriesSchedule { font-size: 11px; }
+
+  .folderContents { margin-block: 5px 8px; }
+
+  .seriesList { gap: 6px; }
+
+  .seriesRow { min-height: 48px; }
+
+  .seriesAction { padding: 6px 9px; font-size: 12px; }
+
+  .weekdayControls button { width: 34px; font-size: 12px; }
+
+  .seriesFormActions { margin-top: 4px; }
+
+  .secondaryButton, .saveButton {
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .validation, .dropHint { font-size: 12px; }
+
+  .emptySeries { padding-block: 22px; font-size: 13px; }
+}
 
 @media (max-width: 900px) {
   .weekBoard { min-width: 980px; }

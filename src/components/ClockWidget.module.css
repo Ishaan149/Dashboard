@@ -21,6 +21,8 @@
 
 .switchMode:hover, .switchMode:focus-visible { color: var(--ink); }
 
+.headerActions { display: flex; align-items: center; gap: 6px; }
+.headerActions .reset { width: 34px; min-height: 34px; padding: 0; border-radius: 9px; }
 .openCard { z-index: 2; }
 
 .row {
@@ -213,4 +215,49 @@
   .presets button[aria-pressed="true"] { outline: 1px solid Highlight; }
   .ringTrack { stroke: GrayText; }
   .ringProgress { stroke: Highlight; }
+}
+
+/* The clock is the prominent interactive tool on Today. */
+.clockCard {
+  --ink: #17131e;
+  --ink-2: #413751;
+  --ink-3: #554963;
+  --accent: #31233e;
+  --accent-contrast: #f7f1ff;
+  --accent-soft: rgba(49, 35, 62, .12);
+  --glass: rgba(49, 35, 62, .10);
+  --glass-hover: rgba(49, 35, 62, .16);
+  --border: rgba(49, 35, 62, .17);
+  --border-hi: rgba(49, 35, 62, .35);
+  --surface-raised: #e1d4ff;
+  --focus-color: #31233e;
+  --focus-ring: 0 0 0 3px rgba(49, 35, 62, .3);
+  background: #c6affa;
+  border-color: transparent;
+}
+.clockCard .digits { font-size: clamp(42px, 4.3vw, 64px); }
+.clockCard .longDigits { font-size: clamp(32px, 3vw, 44px); }
+.clockCard .readout { min-width: 0; }
+.clockCard .actions .transport { border-radius: 50%; }
+.clockCard .actions .transport[data-accent="true"] {
+  background: #31233e;
+  border-color: #31233e;
+  color: #f7f1ff;
+}
+.clockCard .actions .transport[data-accent="true"]:hover { background: #4b385e; }
+
+@media (max-width: 767px) {
+  .clockCard .row { justify-content: flex-start; }
+  .clockCard .readout { flex: 0 1 auto; }
+  .clockCard .actions { margin-left: 0; }
+}
+
+@media (min-width: 1024px) {
+  .clockCard .headerActions { height: 24px; }
+  .clockCard .row { flex-wrap: nowrap; align-items: flex-start; }
+  .clockCard .readout { flex: 1 1 0; min-height: 84px; padding-bottom: 18px; }
+  .clockCard .digits { display: inline-flex; align-items: center; min-height: 66px; font-size: clamp(44px, 4.1vw, 60px); }
+  .clockCard .longDigits { font-size: clamp(30px, 2.6vw, 40px); }
+  .clockCard .actions { flex: 0 0 40px; height: 66px; justify-content: flex-end; margin-top: 0; }
+  .clockCard .caption { position: absolute; top: 100%; margin-top: -16px; }
 }

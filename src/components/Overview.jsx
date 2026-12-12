@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import ClockWidget from './ClockWidget'
 import { getDailyQuote } from '../data/quotes'
 import { DEFAULT_CATEGORIES } from '../data/categories'
-import { getDateKey, getWeekStartKey } from '../utils/date'
+import { getDateKey } from '../utils/date'
 import { formatMinutes, getScheduleMinutes } from '../utils/time'
 import {
   getRecurringOccurrences,
@@ -11,15 +11,6 @@ import {
   setOccurrenceCompleted,
 } from '../domain/recurringTasks'
 import { updatePinnedNote } from '../domain/brainDump'
-import {
-  adjustCategory,
-  APPLICATION_CATEGORIES,
-  APPLICATION_CATEGORY_KEYS,
-  getJobRecord,
-  getOverallApplicationCount,
-  getPeriodApplicationTotal,
-  normalizeJobRecords,
-} from '../domain/jobActivity'
 import styles from './Overview.module.css'
 
 const ICheck = (p) => (
@@ -75,49 +66,49 @@ const ICase   = (p) => (
 
 const HABIT_ICONS = [IDrop, IBook, ILotus, ISpark, IMoon, ICase]
 
-function CardHead({ title, separated = true }) {
+function CardHead({ title, separated = true, children }) {
   return (
     <div className={`${styles.cardHead} ${separated ? '' : styles.cardHeadPlain}`}>
-      <div className={styles.cardTitle}>
+      <h2 className={styles.cardTitle}>
         {title}
-      </div>
+      </h2>
+      {children}
     </div>
   )
 }
 
-function QuoteCard({ quote }) {
-  return (
-    <div className={styles.card}>
-      <CardHead title="Daily quote" separated={false} />
-      <div className={styles.quoteMark}>&ldquo;</div>
-      <div>
-        <span className={styles.quoteText}>{quote.text}</span>
-        <span className={styles.quoteAuthor}>{quote.author}</span>
-      </div>
-    </div>
-  )
+function weatherCondition(code) {
+  if ([0, 1].includes(code)) return 'Clear'
+  if ([2, 3].includes(code)) return 'Cloudy'
+  if ([45, 48].includes(code)) return 'Fog'
+  if ([51, 53, 55, 56, 57].includes(code)) return 'Drizzle'
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return 'Rain'
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return 'Snow'
+  if ([95, 96, 97, 99].includes(code)) return 'Storm'
+  return ''
 }
 
-function WeatherCard({ weather }) {
+function WeatherQuoteCard({ weather, quote }) {
   const statusText = weather === undefined ? 'Loading…' : 'Unavailable'
+  const condition = weather ? weatherCondition(weather.code) : ''
 
   return (
-    <div className={styles.card}>
-      <CardHead title="Weather" separated={false} />
-      <div className={styles.weatherTop}>
-        <ISun className={styles.sunIcon} />
-        <div className={styles.weatherTemp}>
-          {weather ? `${weather.high}°` : '—'}
-        </div>
-        <div className={styles.weatherMeta}>
-          <div className={styles.weatherCond}>
-            {weather ? `${weather.low}° – ${weather.high}°` : statusText}
-          </div>
-          <div className={styles.weatherPlace}>Tempe, AZ</div>
-          {weather && <div className={styles.weatherRain}>{weather.rain}% rain</div>}
+    <section className={`${styles.card} ${styles.supportWidgets}`}>
+      <div className={styles.outlookHeader}>
+        <h2 className={styles.cardTitle}>Daily outlook</h2>
+        <div className={styles.forecast} aria-label="Weather forecast">
+          {weather && condition && (condition === 'Clear'
+            ? <ISun className={styles.sunIcon} aria-hidden="true" />
+            : <svg className={styles.sunIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z" /></svg>)}
+          <span className={styles.weatherTemp}>{weather ? `${weather.high}°` : '—'}</span>
+          <span className={styles.weatherStatus}>{weather ? condition : statusText}</span>
         </div>
       </div>
-    </div>
+      <blockquote className={styles.quote}>
+        <p className={styles.quoteText}><span className={styles.quoteMark} aria-hidden="true">“</span>{quote.text}”</p>
+        <footer className={styles.quoteAuthor}>— {quote.author}</footer>
+      </blockquote>
+    </section>
   )
 }
 
@@ -126,8 +117,8 @@ function BrainDumpCard({ note, onChange }) {
 
   return (
     <div className={`${styles.card} ${styles.brainCard}`}>
-      <CardHead title={note?.title ?? 'Brain dump'} />
       <textarea
+        aria-label={note?.title || 'Pinned note'}
         className={styles.brainArea}
         value={content}
         onChange={event => onChange(event.target.value)}
@@ -138,13 +129,13 @@ function BrainDumpCard({ note, onChange }) {
   )
 }
 
-function TasksCard({ tasks, onToggle }) {
+function TasksCard({ tasks, onToggle, standalone = false }) {
   const pending = tasks.filter(t => !t.done)
   const shown   = [...pending, ...tasks.filter(t => t.done)].slice(0, 5)
 
   return (
-    <div className={styles.card}>
-      <CardHead title="Pending tasks" />
+    <section className={standalone ? styles.card : styles.planningSection}>
+      <CardHead title="Tasks"><span className={styles.taskBadge}>{pending.length} pending</span></CardHead>
       {tasks.length === 0 ? (
         <p className={styles.emptyMsg}>All caught up for today</p>
       ) : (
@@ -169,7 +160,7 @@ function TasksCard({ tasks, onToggle }) {
           ))}
         </div>
       )}
-    </div>
+    </section>
   )
 }
 
@@ -178,44 +169,43 @@ function HabitsCard({ habits, todayDone, onToggle }) {
   const pct  = habits.length ? Math.round((done / habits.length) * 100) : 0
 
   return (
-    <div className={styles.card}>
-      <CardHead title="Today's habits" />
+    <section className={`${styles.card} ${styles.habitsCard}`} aria-label="Today's habits">
       {habits.length === 0 ? (
         <p className={styles.emptyMsg}>No habits set yet</p>
       ) : (
         <>
           <div className={styles.habitRow}>
             {habits.map((h, i) => {
-              const Icon  = HABIT_ICONS[i % HABIT_ICONS.length]
+              const Icon = HABIT_ICONS[i % HABIT_ICONS.length]
               const isDone = todayDone.includes(h.id)
               return (
-                <div
+                <button
+                  type="button"
+                  aria-pressed={isDone}
                   key={h.id}
                   className={`${styles.habit} ${isDone ? styles.habitDone : ''}`}
                   onClick={() => onToggle(h.id)}
                   title={h.name}
                 >
-                  <Icon className={styles.hicon} />
+                  <Icon className={styles.habitSymbol} aria-hidden="true" />
+                  <span className={styles.habitStatus} aria-hidden="true">{isDone && <ICheck width={10} height={10} />}</span>
                   <span className={styles.hname}>{h.name}</span>
-                </div>
+                </button>
               )
             })}
           </div>
           <div className={styles.habitFoot}>
-            <div className={styles.progressTrack}>
+            <div className={styles.progressTrack} role="progressbar" aria-label="Habits completed" aria-valuemin={0} aria-valuemax={habits.length} aria-valuenow={done}>
               <div className={styles.progressFill} style={{ width: `${pct}%` }} />
-            </div>
-            <div className={styles.habitCount}>
-              {done}<span>/{habits.length} done</span>
             </div>
           </div>
         </>
       )}
-    </div>
+    </section>
   )
 }
 
-function ScheduleCard({ blocks, categories, nowMin }) {
+function ScheduleCard({ blocks, categories, nowMin, standalone = false }) {
   const past    = blocks.filter(b => nowMin >= b.endMinutes)
   const current = blocks.find(b => nowMin >= b.startMinutes && nowMin < b.endMinutes)
   const future  = blocks.filter(b => b.startMinutes > nowMin)
@@ -227,7 +217,7 @@ function ScheduleCard({ blocks, categories, nowMin }) {
   const extra = Math.max(0, future.length - 3)
 
   return (
-    <div className={styles.card}>
+    <section className={standalone ? styles.card : styles.planningSection}>
       <CardHead title="Today's schedule" />
       {blocks.length === 0 ? (
         <p className={styles.emptyMsg}>No blocks planned yet</p>
@@ -265,81 +255,22 @@ function ScheduleCard({ blocks, categories, nowMin }) {
           )}
         </div>
       )}
-    </div>
+    </section>
   )
 }
 
-const DAY_ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+export default function Overview({ clock }) {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)')
+    const update = event => setIsDesktop(event.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
 
-function JobsCard({ today, week, spark, selectedType, selectedCount, onSelectedTypeChange, onAdjust }) {
-  const max = Math.max(...spark, 1)
-  return (
-    <div className={styles.card}>
-      <CardHead title="Job applications" />
-      <div className={styles.jobsStats}>
-        <div className={styles.jstat}>
-          <div className={styles.big}>{today}</div>
-          <div className={styles.lbl}>sent today</div>
-        </div>
-        <div className={styles.jdivider} />
-        <div className={styles.jstat}>
-          <div className={styles.big}>{week}</div>
-          <div className={styles.lbl}>this week</div>
-        </div>
-      </div>
-      <div className={styles.spark}>
-        {spark.map((v, i) => {
-          const d = new Date()
-          d.setDate(d.getDate() - (6 - i))
-          const label = DAY_ABBR[d.getDay()]
-          return (
-            <div key={i} className={styles.sparkWrap}>
-              <span className={styles.sparkTip}>{label}: {v} app</span>
-              <div
-                className={`${styles.sparkBar} ${v === max && v > 0 ? styles.sparkBarTall : ''}`}
-                style={{ height: `${(v / max) * 100}%` }}
-              />
-            </div>
-          )
-        })}
-      </div>
-      <div className={styles.jobsStepper}>
-        <button
-          className={styles.stepBtn}
-          onClick={() => onAdjust(-1)}
-          disabled={!selectedType || selectedCount === 0}
-          aria-label="Remove selected job type application"
-        >−</button>
-        <label className={styles.jobTypeField}>
-          <span className={styles.srOnly}>Job type</span>
-          <select
-            className={styles.jobTypeSelect}
-            value={selectedType}
-            onChange={event => onSelectedTypeChange(event.target.value)}
-            aria-label="Job type"
-          >
-            <option value="" disabled>Choose job type</option>
-            {APPLICATION_CATEGORIES.map(category => (
-              <option key={category.key} value={category.key}>{category.label}</option>
-            ))}
-          </select>
-        </label>
-        <button
-          className={styles.stepBtn}
-          onClick={() => onAdjust(1)}
-          disabled={!selectedType}
-          aria-label="Add selected job type application"
-        >+</button>
-      </div>
-    </div>
-  )
-}
-
-export default function Overview({ selectedJobType = '', onSelectedJobTypeChange = () => {}, clock }) {
   const [dailyTasks, setDailyTasks] = useSyncedStorage('todos-daily', {})
   const [recurringSeries]           = useSyncedStorage('todos-recurring', [])
   const [recurringState, setRecurringState] = useSyncedStorage('todos-recurring-state', {})
-  const [jobRecords, setJobRecords] = useSyncedStorage('job_applications', [])
   const [habits]                    = useSyncedStorage('habits', [])
   const [habitLogs, setHabitLogs]   = useSyncedStorage('habit_logs', {})
   const [blocks]                    = useSyncedStorage('dayplanner-blocks', [])
@@ -347,12 +278,12 @@ export default function Overview({ selectedJobType = '', onSelectedJobTypeChange
   const [dpSettings]                = useSyncedStorage('dayplanner-settings', { startHour: 10, endHour: 27 })
   const [pinnedNote, setPinnedNote] = useSyncedStorage('brainDumpPinnedNote', { title: 'Pinned', content: '' })
 
-  const today     = getDateKey(0)
+  const date = new Date()
+  const today     = getDateKey(0, date)
   const todayTodos = mergeDailyTasks(
     getRecurringOccurrences(recurringSeries, recurringState, today),
     dailyTasks[today] || [],
   )
-  const weekStart = getWeekStartKey()
 
   const [weather, setWeather] = useState()
   useEffect(() => {
@@ -360,20 +291,19 @@ export default function Overview({ selectedJobType = '', onSelectedJobTypeChange
 
     async function loadWeather() {
       try {
-        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.4255&longitude=-111.9400&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FPhoenix&forecast_days=1', {
+        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.4255&longitude=-111.9400&daily=temperature_2m_max,weather_code&timezone=America%2FPhoenix&forecast_days=1', {
           signal: controller.signal,
         })
         if (!response.ok) throw new Error(`Weather request failed with ${response.status}`)
 
         const { daily } = await response.json()
-        if (!daily?.temperature_2m_max?.length || !daily?.temperature_2m_min?.length) {
+        if (!daily?.temperature_2m_max?.length) {
           throw new Error('Weather response did not include a daily forecast')
         }
 
         setWeather({
           high: Math.round(daily.temperature_2m_max[0]),
-          low: Math.round(daily.temperature_2m_min[0]),
-          rain: daily.precipitation_probability_max?.[0] ?? 0,
+          code: daily.weather_code?.[0],
         })
       } catch (error) {
         if (error.name !== 'AbortError') setWeather(null)
@@ -394,22 +324,6 @@ export default function Overview({ selectedJobType = '', onSelectedJobTypeChange
   const quote       = getDailyQuote()
   const todayDone   = habitLogs[today] || []
   const sortedBlocks = [...blocks].sort((a, b) => a.startMinutes - b.startMinutes)
-
-  const normalizedJobRecords = normalizeJobRecords(jobRecords)
-  const todayJobRecord = getJobRecord(normalizedJobRecords, today)
-  const jobsToday = getOverallApplicationCount(todayJobRecord)
-  const validSelectedJobType = APPLICATION_CATEGORY_KEYS.includes(selectedJobType) ? selectedJobType : ''
-  const selectedJobCount = validSelectedJobType ? todayJobRecord?.categories[validSelectedJobType] ?? 0 : 0
-  const jobsWeek = getPeriodApplicationTotal(normalizedJobRecords, weekStart)
-  const jobSpark = Array.from({ length: 7 }, (_, i) => {
-    const key = getDateKey(6 - i)
-    return getOverallApplicationCount(getJobRecord(normalizedJobRecords, key))
-  })
-
-  function adjustJobs(delta) {
-    if (!validSelectedJobType) return
-    setJobRecords(previous => adjustCategory(previous, today, validSelectedJobType, delta))
-  }
 
   function toggleTask(task) {
     if (task.recurring) {
@@ -437,45 +351,63 @@ export default function Overview({ selectedJobType = '', onSelectedJobTypeChange
     setPinnedNote(previous => updatePinnedNote(previous, { content: val }, now))
   }
 
-  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 1024)
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 1024px)')
-    const handler = e => setIsMobile(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
-
-  if (isMobile) {
-    return (
-      <div className={styles.mobileGrid}>
-        <QuoteCard quote={quote} />
-        {clock && <ClockWidget clock={clock} />}
-        <ScheduleCard blocks={sortedBlocks} categories={categories} nowMin={nowMinutes} />
-        <TasksCard tasks={todayTodos} onToggle={toggleTask} />
-        <HabitsCard habits={habits} todayDone={todayDone} onToggle={toggleHabit} />
-        <JobsCard today={jobsToday} week={jobsWeek} spark={jobSpark} selectedType={validSelectedJobType} selectedCount={selectedJobCount} onSelectedTypeChange={onSelectedJobTypeChange} onAdjust={adjustJobs} />
-        <WeatherCard weather={weather} />
-        <BrainDumpCard note={pinnedNote} onChange={updateBrainDump} />
-      </div>
-    )
-  }
+  const dayOfMonth = date.getDate()
+  const ordinal = dayOfMonth % 100 >= 11 && dayOfMonth % 100 <= 13
+    ? 'th'
+    : ({ 1: 'st', 2: 'nd', 3: 'rd' }[dayOfMonth % 10] ?? 'th')
+  const weekday = date.toLocaleDateString('en-US', { weekday: 'short' })
+  const month = date.toLocaleDateString('en-US', { month: 'short' })
+  const dateLabel = date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+  const habitsCard = <HabitsCard habits={habits} todayDone={todayDone} onToggle={toggleHabit} />
+  const tasksCard = <TasksCard tasks={todayTodos} onToggle={toggleTask} standalone={isDesktop} />
+  const scheduleCard = <ScheduleCard blocks={sortedBlocks} categories={categories} nowMin={nowMinutes} standalone={isDesktop} />
 
   return (
-    <div className={styles.grid}>
-      <div className={styles.col}>
-        <QuoteCard quote={quote} />
-        <WeatherCard weather={weather} />
-        <BrainDumpCard note={pinnedNote} onChange={updateBrainDump} />
-      </div>
-      <div className={styles.col}>
-        <JobsCard today={jobsToday} week={jobsWeek} spark={jobSpark} selectedType={validSelectedJobType} selectedCount={selectedJobCount} onSelectedTypeChange={onSelectedJobTypeChange} onAdjust={adjustJobs} />
-        <TasksCard tasks={todayTodos} onToggle={toggleTask} />
-      </div>
-      <div className={styles.col}>
-        {clock && <ClockWidget clock={clock} />}
-        <HabitsCard habits={habits} todayDone={todayDone} onToggle={toggleHabit} />
-        <ScheduleCard blocks={sortedBlocks} categories={categories} nowMin={nowMinutes} />
-      </div>
+    <div className={styles.overview}>
+      <header className={styles.todayHeader}>
+        <div>
+          {isDesktop ? <h1><time dateTime={today}>{weekday}, {dayOfMonth}<sup>{ordinal}</sup> {month}</time></h1> : (
+            <>
+              <h1>Today</h1>
+              <time dateTime={today}>{dateLabel}</time>
+            </>
+          )}
+        </div>
+      </header>
+      {isDesktop ? (
+        <div className={styles.desktopWorkspace}>
+          <div className={styles.desktopMain}>
+            <div className={styles.desktopTop}>
+              <WeatherQuoteCard weather={weather} quote={quote} />
+              {clock && <ClockWidget clock={clock} isDesktop={isDesktop} />}
+            </div>
+            <div className={styles.desktopMiddle}>
+              {tasksCard}
+              <BrainDumpCard note={pinnedNote} onChange={updateBrainDump} />
+            </div>
+            <section className={`${styles.card} ${styles.digest}`}>
+              <CardHead title="Morning digest" />
+            </section>
+          </div>
+          <aside className={styles.desktopSidebar} aria-label="Today schedule and habits">
+            <div className={styles.desktopHabits}>{habitsCard}</div>
+            {scheduleCard}
+          </aside>
+        </div>
+      ) : (
+        <div className={styles.workspaceGrid}>
+          <div className={styles.planningPanel}>
+            {scheduleCard}
+            {tasksCard}
+          </div>
+          <aside className={styles.toolsColumn} aria-label="Today tools">
+            {clock && <ClockWidget clock={clock} isDesktop={isDesktop} />}
+            {habitsCard}
+          </aside>
+          <div className={styles.noteWidget}><BrainDumpCard note={pinnedNote} onChange={updateBrainDump} /></div>
+          <WeatherQuoteCard weather={weather} quote={quote} />
+        </div>
+      )}
     </div>
   )
 }

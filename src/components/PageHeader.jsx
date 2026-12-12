@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavigationIcon, getViewLabel } from './navigation'
 import styles from './PageHeader.module.css'
+import dashboardLogo from '../assets/dashboard-logo.png'
 
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const pad = number => String(number).padStart(2, '0')
 
 export default function PageHeader({ activeView, onNavigate }) {
@@ -62,11 +59,11 @@ export default function PageHeader({ activeView, onNavigate }) {
   return (
     <header className={styles.header}>
       <div className={styles.headingGroup}>
-        <h1 className={styles.title}>{getViewLabel(activeView)}</h1>
-        <button type="button" className={styles.dateButton} onClick={goToToday} aria-label="Go to Today">
-          <span className={styles.fullDate}>{DAYS[now.getDay()]}, {MONTHS[now.getMonth()]} {now.getDate()}, {now.getFullYear()}</span>
-          <span className={styles.shortDate}>{SHORT_DAYS[now.getDay()]}, {SHORT_MONTHS[now.getMonth()]} {now.getDate()}</span>
+        <button type="button" className={styles.brand} onClick={goToToday} aria-label="Go to Today">
+          <img src={dashboardLogo} alt="" width="32" height="32" />
+          <span>Dashboard</span>
         </button>
+        {activeView !== 'overview' && <h1 className={styles.title}>{getViewLabel(activeView)}</h1>}
       </div>
 
       <div className={styles.actions}>

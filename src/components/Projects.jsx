@@ -45,7 +45,7 @@ function ProjectForm({ project, categories, defaultColor, onSave, onClose }) {
           <label>New category name<input aria-label="New category name" value={newCategory} onChange={event => setNewCategory(event.target.value)} required /></label>
           <label>Category color<input className={styles.colorPicker} type="color" aria-label="New category color" value={newCategoryColor} onInput={event => setNewCategoryColor(event.currentTarget.value)} /></label>
         </>}
-        <div className={styles.actions}><Button onClick={onClose}>Cancel</Button><Button type="submit" variant="primary" disabled={!name.trim() || (categoryId === '__new__' && !newCategory.trim())}>{project ? 'Save project' : 'Create project'}</Button></div>
+        <div className={styles.actions}><Button onClick={onClose}>Cancel</Button><Button type="submit" variant="primary" className={styles.primaryAction} disabled={!name.trim() || (categoryId === '__new__' && !newCategory.trim())}>{project ? 'Save project' : 'Create project'}</Button></div>
       </form>
     </Dialog>
   )
@@ -71,6 +71,7 @@ export default function Projects() {
   const visibleProjects = projects.filter(item => item.completed === completed)
   const projectCategory = categories.find(item => item.id === project?.categoryId)
   const projectAccent = isHexColor(projectCategory?.color) ? {
+    '--project-color': projectCategory.color,
     '--accent': projectCategory.color,
     '--accent-soft': `color-mix(in srgb, ${projectCategory.color} 12%, transparent)`,
     '--accent-glow': `color-mix(in srgb, ${projectCategory.color} 35%, transparent)`,
@@ -174,7 +175,7 @@ export default function Projects() {
           <Button ref={!completed ? viewFocusRef : undefined} aria-pressed={!completed} onClick={() => setCompleted(false)}>Active</Button>
           <Button ref={completed ? viewFocusRef : undefined} aria-pressed={completed} onClick={() => setCompleted(true)}>Completed</Button>
           <div className={styles.collectionActions}>
-            <Button variant="primary" onClick={() => setForm('new')}>New project</Button>
+            <Button variant="primary" className={styles.primaryAction} onClick={() => setForm('new')}>New project</Button>
             <div ref={optionsRef} className={styles.collectionOptions}>
               <Button ref={optionsTriggerRef} variant="ghost" className={styles.optionsTrigger} aria-label="Project options" title="Project options" aria-expanded={optionsOpen} aria-controls="project-options" onClick={() => setOptionsOpen(open => !open)}>
                 <span aria-hidden="true">•••</span>
@@ -207,7 +208,7 @@ export default function Projects() {
               <span className={styles.category}>{category?.name ?? 'Uncategorized'}</span>
             </button>
           </article>})}
-        </div> : <EmptyState message={completed ? 'No completed projects yet. Completed work will stay here for reference.' : 'No active projects yet. Start with a name and make room for your next idea.'} actionLabel={completed ? undefined : 'Create your first project'} onAction={() => setForm('new')} />}
+        </div> : <div className={styles.collectionEmpty}><EmptyState message={completed ? 'No completed projects yet. Completed work will stay here for reference.' : 'No active projects yet. Start with a name and make room for your next idea.'} actionLabel={completed ? undefined : 'Create your first project'} onAction={() => setForm('new')} /></div>}
       </>}
       <Dialog open={Boolean(deleting)} title="Delete project?" description={`“${deleting?.name}” and all its notes and tasks will be permanently deleted.`} destructive initialFocusRef={cancelRef} onClose={() => setDeleting(null)}
         footer={<><Button ref={cancelRef} onClick={() => setDeleting(null)}>Cancel</Button><Button variant="danger" onClick={() => {

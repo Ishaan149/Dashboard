@@ -23,7 +23,7 @@ function ClockIcon({ path, filled = false }) {
   )
 }
 
-export default function ClockWidget({ clock: { state, dispatch } }) {
+export default function ClockWidget({ clock: { state, dispatch }, isDesktop = false }) {
   const durationId = useId()
   const { mode, timer } = state
   const isTimer = mode === 'timer'
@@ -76,7 +76,7 @@ export default function ClockWidget({ clock: { state, dispatch } }) {
   const primaryLabel = finished ? 'Restart' : running ? 'Pause' : paused ? 'Resume' : 'Start'
   const display = formatClock(isTimer ? Math.ceil(remaining / 1000) : Math.floor(elapsed / 1000))
   const remainingPercent = remaining / timer.duration * 100
-  const digits = <span className={styles.digits} role="timer"
+  const digits = <span className={`${styles.digits} ${display.length > 5 ? styles.longDigits : ''}`} role="timer"
     aria-label={isTimer ? 'Time remaining' : 'Elapsed time'}>{display}</span>
 
   function switchMode() {
@@ -114,8 +114,18 @@ export default function ClockWidget({ clock: { state, dispatch } }) {
     setDuration(seconds * 1000)
   }
 
+  const resetButton = (
+    <Button variant="ghost" className={styles.reset} aria-label="Reset" title="Reset" onClick={() => {
+      setDurationPanel(null)
+      dispatch({ type: 'reset' })
+      primaryButton.current?.focus()
+    }}>
+      <ClockIcon path="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+    </Button>
+  )
+
   return (
-    <section className={`${overview.card} ${durationOpen ? styles.openCard : ''}`} aria-label="Clock" onKeyDown={event => {
+    <section className={`${overview.card} ${styles.clockCard} ${durationOpen ? styles.openCard : ''}`} aria-label="Clock" onKeyDown={event => {
       if (event.key === 'Escape' && durationOpen) {
         event.stopPropagation()
         closeDuration()
@@ -123,9 +133,12 @@ export default function ClockWidget({ clock: { state, dispatch } }) {
     }}>
       <div className={overview.cardHead}>
         <h2 className={overview.cardTitle}>{isTimer ? 'Timer' : 'Stopwatch'}</h2>
-        <button type="button" className={styles.switchMode} onClick={switchMode}>
-          {isTimer ? 'Stopwatch' : 'Timer'} <ClockIcon path="M8 5l7 7-7 7" />
-        </button>
+        <div className={styles.headerActions}>
+          {isDesktop && showReset && resetButton}
+          <button type="button" className={styles.switchMode} onClick={switchMode}>
+            {isTimer ? 'Stopwatch' : 'Timer'} <ClockIcon path="M8 5l7 7-7 7" />
+          </button>
+        </div>
       </div>
 
       <div className={styles.row}>
@@ -177,15 +190,7 @@ export default function ClockWidget({ clock: { state, dispatch } }) {
           )}
         </div>
         <div className={styles.actions}>
-          {showReset && (
-            <Button variant="ghost" className={styles.reset} aria-label="Reset" title="Reset" onClick={() => {
-              setDurationPanel(null)
-              dispatch({ type: 'reset' })
-              primaryButton.current?.focus()
-            }}>
-              <ClockIcon path="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
-            </Button>
-          )}
+          {!isDesktop && showReset && resetButton}
           <div className={styles.transportSlot}>
             <Button ref={primaryButton}
               className={`${styles.transport} ${showTimerProgress ? styles.transportWithRing : ''}`}

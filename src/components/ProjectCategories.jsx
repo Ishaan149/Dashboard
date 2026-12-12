@@ -29,7 +29,7 @@ export default function ProjectCategories({ categories, defaultColor, onCreate, 
         <form className={styles.categoryRow} onSubmit={event => { event.preventDefault(); if (name.trim()) { onCreate(name.trim(), color); setName(''); setColor(defaultColor) } }}>
           <input className={styles.colorPicker} type="color" aria-label="New category color" title="New category color" value={color} onInput={event => setColor(event.currentTarget.value)} />
           <input aria-label="Category name" placeholder="New category name" value={name} onChange={event => setName(event.target.value)} required />
-          <Button type="submit" variant="primary" disabled={!name.trim()}>Add category</Button>
+          <Button type="submit" variant="primary" className={styles.primaryAction} disabled={!name.trim()}>Add category</Button>
         </form>
       </div>
     </Dialog>

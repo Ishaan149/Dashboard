@@ -475,3 +475,121 @@
   transition: background 0.15s;
 }
 .deleteBtn:hover { background: rgba(239,68,68,0.10); }
+
+.timeBlock {
+  background: color-mix(in srgb, var(--cat-color) 13%, transparent);
+  border-radius: 6px;
+  outline-offset: 1px;
+}
+
+.timeBlockSelected { outline: 2px solid var(--cat-color); }
+.timeBlockStripe { background: var(--cat-color); }
+.timeBlockLabel { color: #e2e8f0; }
+.timeBlockGrip { background: color-mix(in srgb, var(--cat-color) 40%, transparent); }
+
+.root {
+  --planner-inset: color-mix(in srgb, var(--chrome-canvas) 68%, var(--chrome-surface));
+  --planner-control: color-mix(in srgb, var(--ink) 5%, var(--chrome-surface));
+  --planner-control-hover: color-mix(in srgb, var(--ink) 9%, var(--chrome-surface));
+  --planner-danger: color-mix(in srgb, #f87171 74%, var(--ink-2));
+}
+
+.timelineWrap,
+.panel {
+  background: var(--chrome-surface);
+  border-radius: 24px;
+}
+
+.hourLine { background: var(--border); }
+
+.rangeButton,
+.clearBtn,
+.deleteBtn,
+.confirmNo,
+.cancelCatBtn {
+  background: var(--planner-control);
+  border-color: var(--border);
+  border-radius: 999px;
+}
+
+.rangeButton:hover,
+.rangeButton[aria-expanded="true"],
+.confirmNo:hover,
+.cancelCatBtn:hover {
+  background: var(--planner-control-hover);
+  border-color: var(--border-hi);
+}
+
+.clearBtn,
+.deleteBtn {
+  color: var(--ink-2);
+}
+
+.clearBtn:hover,
+.deleteBtn:hover,
+.confirmYes {
+  color: var(--planner-danger);
+  background: color-mix(in srgb, var(--planner-danger) 9%, var(--chrome-surface));
+  border-color: color-mix(in srgb, var(--planner-danger) 24%, var(--chrome-surface));
+}
+
+.popover {
+  background: var(--chrome-surface);
+  border-color: var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+}
+
+.timeControl,
+.fieldInput,
+.fieldSelect,
+.newCatForm {
+  background: var(--planner-inset);
+  border-radius: 10px;
+}
+
+.applyBtn,
+.addCatBtn {
+  background: color-mix(in srgb, var(--chrome-accent) 10%, var(--chrome-surface));
+  border-color: color-mix(in srgb, var(--chrome-accent) 24%, var(--chrome-surface));
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.applyBtn:hover:not(:disabled),
+.addCatBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--chrome-accent) 16%, var(--chrome-surface));
+}
+
+.confirmYes { border-radius: 999px; }
+.confirmYes:hover {
+  background: color-mix(in srgb, var(--planner-danger) 16%, var(--chrome-surface));
+}
+
+.catBtn { background: var(--planner-inset); }
+.catBtn:hover,
+.catBtnActive {
+  border-color: color-mix(in srgb, var(--cat-color, var(--ink-2)) 48%, var(--chrome-surface));
+}
+.catBtnActive {
+  background: color-mix(in srgb, var(--cat-color, var(--ink-2)) 12%, var(--planner-inset));
+}
+
+.nowLine,
+.nowDot {
+  background: var(--planner-danger);
+}
+
+.timeBlock {
+  background: color-mix(in srgb, var(--cat-color) 10%, var(--planner-inset));
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat-color) 23%, var(--chrome-surface));
+}
+
+.timeBlock:hover { background: color-mix(in srgb, var(--cat-color) 15%, var(--planner-inset)); }
+.timeBlockSelected {
+  outline-color: color-mix(in srgb, var(--cat-color) 65%, var(--ink-3));
+}
+.timeBlockStripe { background: color-mix(in srgb, var(--cat-color) 78%, var(--chrome-surface)); }
+.timeBlockLabel { color: var(--ink); }
+.timeBlockGrip { background: color-mix(in srgb, var(--ink) 34%, transparent); }

@@ -127,3 +127,145 @@
 .popupNoteTitle::placeholder { color: var(--ink-3); }
 
 .popupNoteTitle:focus-visible { outline: none; box-shadow: inset 0 -1px 0 var(--border-hi); }
+
+.statusViews > button {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--chrome-surface);
+  color: var(--ink-2);
+}
+
+.statusViews > button:hover:not(:disabled) { color: var(--ink); }
+.statusViews > button[aria-pressed="true"] {
+  border-color: var(--border-hi);
+  background: var(--glass-hover);
+  color: var(--ink);
+}
+
+.card, .collectionEmpty > div, .notesWorkspace, .tasks {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--chrome-surface);
+}
+
+.projectIcon { color: var(--ink-2); }
+
+.iconTile {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--chrome-canvas) 64%, var(--chrome-surface));
+}
+
+.cardTitle {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -.012em;
+}
+
+.category, .detailPage .category {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.category::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  align-self: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--project-color, var(--ink-3)) 64%, var(--ink-3));
+}
+
+.optionsTrigger {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--chrome-surface);
+  color: var(--ink-2);
+  letter-spacing: .08em;
+}
+
+.optionsTrigger:hover:not(:disabled), .optionsTrigger[aria-expanded="true"] {
+  border-color: var(--border-hi);
+  background: var(--glass-hover);
+  color: var(--ink);
+}
+
+.optionsPopover {
+  border-color: var(--border);
+  border-radius: 12px;
+  background: var(--chrome-surface);
+}
+
+.collectionActions .primaryAction, .form .primaryAction {
+  border-color: var(--border-hi);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-foreground) 18%, var(--chrome-canvas, var(--theme-background)));
+  color: var(--ink);
+}
+
+.collectionActions .primaryAction:hover:not(:disabled), .form .primaryAction:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--theme-foreground) 25%, var(--chrome-canvas, var(--theme-background)));
+}
+
+.collectionEmpty button { border-radius: 999px; }
+
+.detailPage .back { color: var(--ink-2); }
+
+.detailPage .projectHeader h2 {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.notesWorkspace { box-shadow: none; }
+.notesHeading h3, .tasks .panelHeading h3 { color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-transform: none; }
+.notesCount, .panelCount { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.notesCount { border-radius: 999px; }
+
+.noteIndex button[aria-current="true"] {
+  border-color: var(--border);
+  background: var(--chrome-canvas);
+}
+
+.notesWorkspace textarea:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.noteIndex .addNoteButton, .tasks .addTask button {
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--ink-2);
+}
+
+.noteIndex .addNoteButton:hover, .tasks .addTask button:hover:not(:disabled) {
+  border-color: var(--border-hi);
+  background: var(--glass-hover);
+  color: var(--ink);
+}
+
+.tasks .addTask input, .tasks .addTask button { border-radius: 12px; }
+.taskRow + .taskRow { border-top: 1px solid var(--border); }
+
+.taskRow .taskCheck input:checked {
+  border-color: var(--ink-2);
+  background: radial-gradient(circle at center, var(--ink-2) 0 4px, transparent 4.25px);
+}
+
+.completedHeading {
+  color: var(--ink-2);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.form input, .form select, .form textarea { border-radius: 12px; }
+
+.iconChoices button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--project-color) 36%, var(--border-hi));
+  background: var(--glass-hover);
+  color: var(--ink);
+}

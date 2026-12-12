@@ -458,7 +458,7 @@ export default function BrainDump() {
               <h2>No regular notes yet</h2>
               <p>Create a note to start writing, or open your permanent pinned note.</p>
               <div>
-                <Button variant="primary" onClick={addNote}>New note</Button>
+                <Button variant="primary" className={styles.emptyNewBtn} onClick={addNote}>New note</Button>
                 <Button variant="secondary" onClick={() => selectNote(PINNED_NOTE_ID)}>Open pinned note</Button>
               </div>
             </div>

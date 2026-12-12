@@ -1,5 +1,4 @@
 import { NAV_ITEMS, NavigationIcon, SETTINGS_NAV_ITEM } from './navigation'
-import dashboardLogo from '../assets/dashboard-logo.png'
 import styles from './PrimaryNav.module.css'
 
 function NavButton({ item, activeView, mobile, onNavigate }) {
@@ -12,6 +11,7 @@ function NavButton({ item, activeView, mobile, onNavigate }) {
       aria-label={item.label}
       aria-current={active ? 'page' : undefined}
       data-tooltip={item.label}
+      data-view={item.id}
     >
       <span className={styles.icon}><NavigationIcon name={item.icon} /></span>
       <span className={mobile ? styles.mobileLabel : styles.label}>
@@ -25,12 +25,6 @@ export default function PrimaryNav({ activeView, onNavigate }) {
   return (
     <>
       <nav className={styles.rail} aria-label="Primary">
-        <div className={styles.brand} aria-label="Dashboard">
-          <img className={styles.brandMark} src={dashboardLogo} alt="" width="32" height="32" />
-          <span className={styles.brandCopy}>
-            <span className={styles.brandName}>Dashboard</span>
-          </span>
-        </div>
         <p className={styles.sectionLabel}>Workspace</p>
         <div className={styles.railItems}>
           {NAV_ITEMS.map(item => (

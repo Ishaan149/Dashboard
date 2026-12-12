@@ -1,32 +1,10 @@
-.grid {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  flex: 1;
-  min-width: 0;
-}
-
-.mobileGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
 .card {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -16px rgba(0,0,0,.7);
-  padding: 18px 18px 16px;
+  min-width: 0;
   position: relative;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
+  background: var(--chrome-surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
 }
 
 .cardHead {
@@ -48,12 +26,10 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  white-space: nowrap;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.01em;
 }
 
 .emptyMsg {
@@ -67,81 +43,65 @@
   color: var(--ink-3);
 }
 
-.quoteMark {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  line-height: .6;
-  color: var(--accent);
-  opacity: .45;
-  height: 16px;
-  margin-bottom: 14px;
+.outlookHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
 }
 
-.quoteText {
-  display: block;
-  font-weight: 680;
-  font-size: 21px;
-  line-height: 1.35;
-  color: var(--ink);
-  letter-spacing: -0.014em;
-  margin-bottom: 10px;
-}
-
-.quoteAuthor {
-  display: block;
-  font-size: 13px;
-  color: var(--ink-3);
-  font-weight: 500;
-}
-
-.quoteAuthor::before {
-  content: "— ";
-  color: var(--subtext);
-}
-
-.weatherTop {
+.forecast {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 4px 0;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--glass);
 }
 
 .sunIcon {
-  width: 40px;
-  height: 40px;
+  width: 21px;
+  height: 21px;
   flex: none;
-  color: #f59e0b;
+  color: #f2c36b;
 }
 
 .weatherTemp {
-  font-weight: 680;
-  font-size: 46px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.014em;
   font-variant-numeric: tabular-nums;
+}
+
+.weatherStatus {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.quote { margin: 18px 0 0; }
+.quoteText {
   color: var(--ink);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -.014em;
+  overflow-wrap: anywhere;
+  font-family: Georgia, serif;
+  font-style: italic;
+  text-wrap: balance;
 }
-
-.weatherMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.weatherCond {
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.weatherPlace {
-  font-size: 12px;
-  color: var(--ink-3);
-}
-
-.weatherRain {
-  font-size: 12px;
-  color: var(--ink-3);
+.quoteMark { color: #c5f45f; font-size: 1.45em; line-height: 0; margin-right: 3px; }
+.quoteAuthor {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  letter-spacing: .09em;
 }
 
 .brainCard {
@@ -153,16 +113,18 @@
 .brainArea {
   width: 100%;
   min-height: 140px;
+  flex: 1;
   resize: none;
   scrollbar-width: none;
-  border: none;
+  border: 1px solid var(--border);
   outline: none;
-  background: transparent;
+  background: color-mix(in srgb, var(--theme-background) 65%, black);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 14.5px;
-  line-height: 1.6;
-  padding: 2px 0;
+  font-size: 16px;
+  line-height: 1.8;
+  padding: 14px;
+  border-radius: 12px;
 }
 
 .brainArea::-webkit-scrollbar {
@@ -183,7 +145,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 8px;
+  padding: 12px 8px;
   border-radius: 11px;
   cursor: pointer;
   transition: background .14s;
@@ -196,7 +158,7 @@
 .check {
   width: 18px;
   height: 18px;
-  border-radius: 6px;
+  border-radius: 50%;
   flex: none;
   border: 1.8px solid var(--border-hi);
   background: transparent;
@@ -212,8 +174,10 @@
 }
 
 .taskDone .check {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: #c5f45f;
+  border-color: #c5f45f;
+  color: #171b0f;
+  border-radius: 50%;
 }
 
 .taskDone .check svg {
@@ -239,8 +203,11 @@
 
 .taskDone .taskTitle {
   color: var(--ink-3);
-  text-decoration: line-through;
-  text-decoration-color: var(--subtext);
+  text-decoration: none;
+}
+
+.habitsCard {
+  --habit-accent: #c5f45f;
 }
 
 .habitRow {
@@ -250,57 +217,54 @@
 }
 
 .habit {
+  position: relative;
   flex: 1;
-  min-width: 52px;
-  aspect-ratio: 1 / 1;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--theme-foreground) 3.5%, transparent);
+  min-width: 68px;
+  min-height: 56px;
+  padding: 10px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 8px;
+  border: 1px solid var(--border-hi);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: all .16s;
-  padding: 4px;
+  transition: filter .16s;
 }
 
-.habit:hover {
-  border-color: var(--border-hi);
+.habit:hover { filter: brightness(1.06); }
+.habit:focus-visible {
+  outline: 2px solid var(--habit-accent);
+  outline-offset: 3px;
 }
-
-.habitDone {
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.hicon {
+.habitSymbol { display: none; }
+.habitStatus {
   width: 18px;
   height: 18px;
-  color: var(--subtext);
-  transition: color .16s;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
 }
-
-.habitDone .hicon {
-  color: var(--accent);
+.habitDone { background: var(--habit-accent); border-color: var(--habit-accent); color: #171b0f; }
+.habitDone .hname { color: #171b0f; }
+.habitDone .habitStatus {
+  background: #171b0f;
+  border-color: #171b0f;
+  color: var(--habit-accent);
 }
-
 .hname {
-  font-size: 9.5px;
-  line-height: 1.1;
-  text-align: center;
-  color: var(--subtext);
-  font-weight: 600;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0 2px;
-}
-
-.habitDone .hname {
-  color: var(--accent);
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .habitFoot {
@@ -312,32 +276,18 @@
 
 .progressTrack {
   flex: 1;
-  height: 5px;
+  height: 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--theme-foreground) 6%, transparent);
   border: 1px solid var(--border);
   overflow: hidden;
-  margin-right: 12px;
 }
 
 .progressFill {
   height: 100%;
-  background: var(--accent);
+  background: var(--habit-accent);
   border-radius: 999px;
   transition: width .4s cubic-bezier(.4,0,.2,1);
-}
-
-.habitCount {
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.habitCount span {
-  color: var(--ink-3);
-  font-weight: 400;
 }
 
 .sched {
@@ -347,9 +297,9 @@
 
 .block {
   display: grid;
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 96px minmax(0, 1fr);
   gap: 10px;
-  padding: 8px 0;
+  padding: 10px 0;
 }
 
 .block + .block {
@@ -357,7 +307,7 @@
 }
 
 .blockTime {
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
@@ -378,7 +328,7 @@
 }
 
 .blockBar {
-  width: 3px;
+  width: 6px;
   align-self: stretch;
   border-radius: 3px;
   flex: none;
@@ -398,8 +348,8 @@
   font-weight: 700;
 }
 
-.blockPast {
-  opacity: .4;
+.blockPast .blockTitle, .blockPast .blockTime b {
+  color: var(--ink-2);
 }
 
 .nowPill {
@@ -415,197 +365,195 @@
   flex: none;
 }
 
-.jobsStats {
+/* Today workspace */
+.overview {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.jstat {
-  flex: 1;
-}
-
-.big {
-  font-weight: 680;
-  font-size: 34px;
-  line-height: 1;
-  letter-spacing: -0.014em;
-  font-variant-numeric: tabular-nums;
+.todayHeader { padding: 8px 4px 0; }
+.todayHeader h1 {
   color: var(--ink);
+  font-size: clamp(42px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.todayHeader h1 > time { font-family: 'Iowan Old Style', Georgia, serif; font-style: italic; font-weight: 700; letter-spacing: -.025em; }
+.todayHeader h1 sup { font-size: .52em; line-height: 0; }
+.todayHeader > div > time {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--glass);
 }
 
-.lbl {
-  font-size: 12px;
-  color: var(--ink-3);
-  margin-top: 4px;
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  grid-template-areas: 'planning tools' 'note tools' 'support tools';
+  grid-template-rows: max-content max-content minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
 }
-
-.jdivider {
-  width: 1px;
-  align-self: stretch;
-  background: var(--border);
+.planningPanel {
+  grid-area: planning;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--chrome-surface);
 }
-
-.spark {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 32px;
-  margin-top: 14px;
-}
-
-.sparkWrap {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  position: relative;
-}
-
-.sparkWrap:hover .sparkTip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.sparkTip {
-  position: absolute;
-  bottom: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%) translateY(3px);
-  background: var(--surface-raised);
-  border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity .15s, transform .15s;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.sparkBar {
-  width: 100%;
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  border-radius: 3px 3px 2px 2px;
-  min-height: 3px;
-}
-
-.sparkBarTall {
-  background: var(--accent);
-}
-
-.jobsStepper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 14px;
+.planningSection + .planningSection {
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
 }
-
-.jobTypeField {
-  display: block;
-  flex: 1;
+.planningSection .cardHead { border: 0; padding: 0; margin-bottom: 16px; }
+.planningSection .emptyMsg { padding: 8px 0; }
+.toolsColumn {
+  grid-area: tools;
   min-width: 0;
-  height: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
-
-.jobTypeSelect {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
+.noteWidget { grid-area: note; min-width: 0; }
+.supportWidgets {
+  grid-area: support;
   min-width: 0;
-  height: 100%;
-  padding: 0 12px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 10px;
-  outline: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  text-align-last: center;
-  text-overflow: ellipsis;
-  cursor: pointer;
-  transition: border-color var(--motion-fast), background var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+  padding: 20px;
 }
-
-.jobTypeSelect:hover {
-  color: var(--ink);
-}
-
-.jobTypeSelect:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--theme-foreground) 42%, transparent);
-  outline-offset: 2px;
-  box-shadow: none;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.stepBtn {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 10px;
+.brainArea { min-height: 90px; }
+.taskBadge {
   flex: none;
-  border: 1px solid var(--border-hi);
-  background: var(--glass);
-  color: var(--text);
-  font-size: 18px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform .12s, background .14s, border-color .14s, color .14s;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #111116;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-
-.stepBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.taskBadge { background: #c5f45f; }
+.blockTitle, .taskTitle { white-space: normal; overflow-wrap: anywhere; }
+.blockNow {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
+  outline: 1px solid #c5f45f;
+  outline-offset: -1px;
+}
+.task + .task { border-top: 1px solid var(--border); }
+.brainArea:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .workspaceGrid { grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); }
+}
+@media (max-width: 767px) {
+  .todayHeader h1 { font-size: 36px; }
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'planning' 'tools' 'note' 'support';
+    grid-template-rows: none;
+  }
+  .planningPanel, .card { padding: 16px; }
+  .planningSection + .planningSection { margin-top: 20px; padding-top: 20px; }
 }
 
-.stepBtn:active {
-  transform: scale(.9);
-}
+@media (min-width: 1024px) {
+  .desktopWorkspace {
+    display: grid;
+    grid-template-columns: minmax(0, 3.2fr) minmax(260px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
 
-.stepBtn:disabled {
-  opacity: .3;
-  cursor: not-allowed;
-}
-
-.stepBtn:disabled:hover {
-  border-color: var(--border-hi);
-  color: var(--text);
-  background: var(--glass);
-}
-
-@media (forced-colors: active) {
-  .jobTypeSelect { border: 1px solid CanvasText; }
-  .stepBtn { border-color: CanvasText; }
-}
-
-@media (max-width: 1024px) {
-  .grid {
+  .desktopMain, .desktopSidebar {
+    min-width: 0;
+    display: flex;
     flex-direction: column;
+    gap: 16px;
   }
-  .col {
-    width: 100%;
+
+  .desktopTop, .desktopMiddle {
+    display: grid;
+    gap: 16px;
+    align-items: stretch;
   }
+
+  .desktopTop { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .desktopMiddle { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  .desktopMiddle > .card { min-width: 0; }
+  .desktopMiddle .brainCard { padding: 8px; }
+  .desktopMiddle .brainArea { border-radius: 16px; }
+  .desktopTop .supportWidgets { grid-area: auto; align-items: stretch; }
+  .desktopSidebar .block { grid-template-columns: 72px minmax(0, 1fr); }
+  .desktopSidebar .blockNow {
+    background: color-mix(in srgb, var(--theme-foreground) 8%, var(--chrome-surface));
+    outline: none;
+  }
+  .desktopSidebar .blockPast { opacity: .7; }
+  .desktopSidebar .blockPast .blockTime { color: var(--ink-2); }
+  .desktopHabits { min-width: 0; }
+  .desktopHabits .habitsCard { padding: 12px; }
+  .desktopHabits .habit {
+    min-width: 0;
+    min-height: 54px;
+    padding-inline: 6px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-block: 8px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+  .desktopHabits .hname { text-align: center; }
+  .desktopHabits .habitStatus { display: none; }
+  .desktopHabits .habitSymbol { display: block; width: 16px; height: 16px; flex: 0 0 16px; color: var(--ink-2); }
+  .desktopHabits .habitDone .habitSymbol { color: #171b0f; }
+  .desktopHabits .habitRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .desktopTop { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .desktopMiddle { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1366px) {
+  .desktopWorkspace {
+    align-items: stretch;
+    grid-template-rows: auto auto minmax(136px, auto);
+  }
+  .desktopMain, .desktopSidebar {
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+  .desktopMain { grid-column: 1; }
+  .desktopSidebar { grid-column: 2; }
+  .desktopHabits .habitsCard {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .desktopHabits .habitRow { flex: 1; }
+  .desktopHabits .habit { padding-block: 10px; }
+  .digest { min-height: 136px; }
+  .desktopSidebar > .card { grid-row: 2 / span 2; align-self: start; }
 }

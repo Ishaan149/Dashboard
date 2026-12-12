@@ -1,60 +1,22 @@
 // @vitest-environment jsdom
 
-import { act, useState } from 'react'
+import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getDateKey } from '../utils/date'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-const storage = vi.hoisted(() => ({
-  values: {},
-  setJobRecords: vi.fn(),
-}))
-
 vi.mock('../hooks/useSyncedStorage', () => ({
-  useSyncedStorage(key, initialValue) {
-    return [storage.values[key] ?? initialValue, key === 'job_applications' ? storage.setJobRecords : vi.fn()]
-  },
+  useSyncedStorage: (_key, initialValue) => [initialValue, vi.fn()],
 }))
 
 import Overview from './Overview'
 
-function Harness() {
-  const [selectedJobType, setSelectedJobType] = useState('')
-  return <Overview selectedJobType={selectedJobType} onSelectedJobTypeChange={setSelectedJobType} />
-}
-
-function changeSelect(select, value) {
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set
-  act(() => {
-    setter.call(select, value)
-    select.dispatchEvent(new Event('change', { bubbles: true }))
-  })
-}
-
-function click(element) {
-  act(() => element.dispatchEvent(new MouseEvent('click', { bubbles: true })))
-}
-
-describe('Overview typed job logging', () => {
+describe('Today weather and quote', () => {
   let container
   let root
 
   beforeEach(() => {
-    const today = getDateKey(0)
-    storage.values = {
-      job_applications: [{
-        date: today,
-        count: 6,
-        categories: { softwareEngineering: 0, aiApplications: 0, backend: 1, data: 0 },
-        emails: 2,
-        linkedin: 1,
-        metadata: { keep: true },
-      }],
-    }
-    storage.setJobRecords.mockReset()
-    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
     vi.stubGlobal('matchMedia', vi.fn(() => ({
       matches: true,
       addEventListener: vi.fn(),
@@ -63,7 +25,6 @@ describe('Overview typed job logging', () => {
     container = document.createElement('div')
     document.body.append(container)
     root = createRoot(container)
-    act(() => root.render(<Harness />))
   })
 
   afterEach(() => {
@@ -72,62 +33,27 @@ describe('Overview typed job logging', () => {
     vi.unstubAllGlobals()
   })
 
-  it('starts unselected with exactly the authoritative types and no writable controls', () => {
-    const select = container.querySelector('[aria-label="Job type"]')
-    expect(select.value).toBe('')
-    expect([...select.options].map(option => option.textContent)).toEqual([
-      'Choose job type',
-      'Software Engineering',
-      'AI Applications',
-      'Backend',
-      'Data',
-    ])
-    expect(select.options[0].disabled).toBe(true)
-    expect(container.querySelector('[aria-label="Remove selected job type application"]').disabled).toBe(true)
-    expect(container.querySelector('[aria-label="Add selected job type application"]').disabled).toBe(true)
-    expect(storage.setJobRecords).not.toHaveBeenCalled()
+  it('shows the live weather and daily quote together', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ daily: {
+        temperature_2m_max: [0],
+      } }),
+    }))
+    await act(async () => root.render(<Overview />))
+    const heading = [...container.querySelectorAll('h2')].find(node => node.textContent === 'Daily outlook')
+    const card = heading.closest('section')
+    expect(card.textContent).toContain('0°')
+    expect(card.textContent).not.toContain('Tempe')
+    expect(card.textContent).not.toContain('rain')
+    expect(card.querySelector('blockquote').textContent).toBeTruthy()
+    expect(container.querySelector('[aria-label="Job type"]')).toBeNull()
   })
 
-  it('adds an application to the selected type', () => {
-    changeSelect(container.querySelector('[aria-label="Job type"]'), 'data')
-    const increase = container.querySelector('[aria-label="Add selected job type application"]')
-    expect(increase.disabled).toBe(false)
-    click(increase)
-
-    expect(storage.setJobRecords).toHaveBeenCalledTimes(1)
-    const updated = storage.setJobRecords.mock.calls[0][0](storage.values.job_applications)
-    expect(updated[0]).toMatchObject({
-      ...storage.values.job_applications[0],
-      count: 7,
-      categories: { softwareEngineering: 0, aiApplications: 0, backend: 1, data: 1 },
-    })
-  })
-
-  it('changes decrement eligibility by selection without writing and decrements only a positive type', () => {
-    const select = container.querySelector('[aria-label="Job type"]')
-    changeSelect(select, 'softwareEngineering')
-    expect(container.querySelector('[aria-label="Remove selected job type application"]').disabled).toBe(true)
-    expect(storage.setJobRecords).not.toHaveBeenCalled()
-
-    changeSelect(select, 'backend')
-    const decrease = container.querySelector('[aria-label="Remove selected job type application"]')
-    expect(decrease.disabled).toBe(false)
-    expect(storage.setJobRecords).not.toHaveBeenCalled()
-    click(decrease)
-
-    expect(storage.setJobRecords).toHaveBeenCalledTimes(1)
-    const updated = storage.setJobRecords.mock.calls[0][0](storage.values.job_applications)
-    expect(updated[0]).toMatchObject({
-      count: 5,
-      categories: { softwareEngineering: 0, aiApplications: 0, backend: 0, data: 0 },
-    })
-  })
-
-  it('keeps overall legacy quantities in the existing statistics and sparkline', () => {
-    const select = container.querySelector('[aria-label="Job type"]')
-    const card = select.closest('div[class]').parentElement
-    expect(card.textContent).toContain('6sent today')
-    expect(card.textContent).toContain('this week')
-    expect([...card.querySelectorAll('span')].some(node => node.textContent.endsWith(': 6 app'))).toBe(true)
+  it('reports unavailable weather when the request fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
+    await act(async () => root.render(<Overview />))
+    expect(container.textContent).toContain('Unavailable')
+    expect(container.textContent).toContain('Daily outlook')
   })
 })

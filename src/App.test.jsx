@@ -22,17 +22,7 @@ vi.mock('./components/ui', async importOriginal => ({
   ...await importOriginal(),
   LoadingState: () => <span>Loading</span>,
 }))
-vi.mock('./components/Overview', () => ({
-  default: ({ selectedJobType, onSelectedJobTypeChange, clock }) => (
-    <div>
-      <select aria-label="Mock job type" value={selectedJobType} onChange={event => onSelectedJobTypeChange(event.target.value)}>
-        <option value="">Choose job type</option>
-        <option value="backend">Backend</option>
-      </select>
-      <ClockWidget clock={clock} />
-    </div>
-  ),
-}))
+vi.mock('./components/Overview', () => ({ default: ({ clock }) => <ClockWidget clock={clock} /> }))
 vi.mock('./components/Projects', () => ({ default: () => <div>Project notebook workspace</div> }))
 vi.mock('./components/TodoCard', () => ({ default: () => <div>Weekly task board</div> }))
 
@@ -87,10 +77,7 @@ describe('App', () => {
     expect(localStorage.getItem('dashboard-unlocked')).toBe('true')
   })
 
-  it('focuses the main landmark on To-Do and keeps the job selection until App remounts', async () => {
-    const select = container.querySelector('[aria-label="Mock job type"]')
-    expect(select.value).toBe('')
-    changeValue(select, 'backend')
+  it('focuses the main landmark on To-Do and returns to Today', async () => {
     const todoNavigation = container.querySelector('[aria-label="Open To-Do navigation"]')
     todoNavigation.focus()
     click(todoNavigation)
@@ -101,12 +88,7 @@ describe('App', () => {
 
     click(container.querySelector('[aria-label="Open Today navigation"]'))
     await act(async () => {})
-    expect(container.querySelector('[aria-label="Mock job type"]').value).toBe('backend')
-
-    act(() => root.unmount())
-    root = createRoot(container)
-    await act(async () => root.render(<App />))
-    expect(container.querySelector('[aria-label="Mock job type"]').value).toBe('')
+    expect(container.querySelector('[role="timer"]')).not.toBeNull()
   })
 
   it('lazy-loads Projects through navigation and focuses the main content', async () => {

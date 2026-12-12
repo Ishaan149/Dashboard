@@ -61,7 +61,6 @@ function TimerCompletionNotice({ deadline, dispatch }) {
 
 export default function App() {
   const [view, setView] = useState('overview')
-  const [overviewJobType, setOverviewJobType] = useState('')
   const clock = useDashboardClock()
   const [unlocked, setUnlocked] = useState(
     () => localStorage.getItem('dashboard-unlocked') === 'true'
@@ -111,7 +110,7 @@ export default function App() {
   const ActiveView = VIEWS[view]
   const isFullWidth = FULL_WIDTH_VIEWS.has(view)
   const viewClassName = isFullWidth
-    ? `${styles.viewFull} ${view === 'todo' ? styles.viewTodo : ''} ${view === 'braindump' ? styles.viewBrainDump : ''} ${view === 'jobs' ? styles.viewJobs : ''} ${view === 'habits' ? styles.viewHabits : ''} ${view === 'projects' ? styles.viewProjects : ''}`
+    ? `${styles.viewFull} ${view === 'overview' ? styles.viewOverview : ''} ${view === 'todo' ? styles.viewTodo : ''} ${view === 'braindump' ? styles.viewBrainDump : ''} ${view === 'jobs' ? styles.viewJobs : ''} ${view === 'habits' ? styles.viewHabits : ''} ${view === 'projects' ? styles.viewProjects : ''}`
     : styles.view
 
   return (
@@ -125,8 +124,6 @@ export default function App() {
                 <ViewReady onReady={handleViewReady}>
                   <ActiveView
                     onLock={handleLock}
-                    selectedJobType={overviewJobType}
-                    onSelectedJobTypeChange={setOverviewJobType}
                     clock={view === 'overview' ? clock : undefined}
                   />
                 </ViewReady>

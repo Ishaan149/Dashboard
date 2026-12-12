@@ -442,6 +442,123 @@
 
 .sheetBrowser { height: min(64dvh, 560px); margin: 0 -4px; }
 
+:is(.layout, .browser) {
+  --favorite-ink: color-mix(in srgb, #f2c36b 62%, var(--ink-2));
+}
+
+.layout {
+  border-radius: 24px;
+  background: var(--chrome-surface);
+  box-shadow: none;
+}
+
+.browser .newBtn {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--glass);
+}
+
+.browser .newBtn:hover { background: var(--glass-hover); }
+
+.browser .searchWrap {
+  background: var(--chrome-canvas, var(--theme-background));
+  color: var(--ink-2);
+}
+
+.browser .searchWrap input::placeholder { color: var(--ink-3); }
+
+.browser .filterBtn { border-color: var(--border); }
+
+.browser :is(.filterBtnActive, .quickFilterActive) {
+  border-color: var(--border-hi);
+  background: var(--chrome-canvas, var(--theme-background));
+  color: var(--ink);
+}
+
+.browser .filterBtnActive { color: var(--favorite-ink); }
+
+.browser .resultSummary {
+  color: var(--ink-2);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.browser .noteItemTitle { font-weight: 650; }
+.browser .pinnedItem { background: transparent; }
+.browser .noteItem:hover { background: var(--glass-hover); }
+
+.browser .noteItemActive, .browser .noteItemActive:hover {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--chrome-canvas, var(--theme-background));
+}
+
+.browser .noteItem:focus-visible { outline-offset: -3px; }
+.browser .quickBadge { color: var(--ink-2); }
+.browser .rowFavorite { color: var(--favorite-ink); }
+
+.layout :is(.favoriteBtnActive, .pinnedControl) { color: var(--favorite-ink); }
+
+.layout :is(.titleInput, .area) { caret-color: var(--ink); }
+
+.layout .outsideNotice {
+  border-color: var(--border);
+  background: var(--chrome-canvas);
+  color: var(--ink-2);
+}
+
+.layout .outsideNotice button, .browser .emptyResults button { color: var(--ink); }
+
+.layout :is(.favoriteBtn, .moreMenu summary) {
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.layout .moreMenuPopover { border-radius: var(--radius-md); background: var(--chrome-surface); }
+
+.layout .modeToggle {
+  border-radius: 999px;
+  background: var(--chrome-canvas);
+}
+
+.layout .modeToggle button { border-radius: 999px; }
+.layout .modeToggle .modeActive { background: var(--chrome-surface); box-shadow: inset 0 0 0 1px var(--border); }
+
+.layout :is(.area, .previewSurface) {
+  border-radius: var(--radius-md);
+  background: var(--chrome-canvas);
+}
+
+.layout .area { border-color: var(--border); padding: 10px; }
+.layout .previewSurface { box-shadow: inset 0 0 0 1px var(--border); padding-inline: 10px; }
+
+.layout .area:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.layout .markdown blockquote { border-left-color: var(--border-hi); }
+.layout .markdown a { color: var(--ink); }
+.layout :is(.previewEditBtn, .emptyEditor button, .mobileTopbar > button) { border-radius: 999px; }
+
+.layout .emptyNewBtn {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--chrome-canvas);
+}
+
+.layout .emptyNewBtn:hover { background: var(--ink-2); border-color: var(--ink-2); }
+
+@media (min-width: 1024px) {
+  .layout .previewSurface { border: 1px solid var(--border); box-shadow: none; }
+}
+
+@media (max-width: 1023px) {
+  .browser .searchWrap input:focus-visible { box-shadow: none; }
+}
+
 @media (max-width: 980px) and (min-width: 768px) {
   .sidebar { width: 246px; }
 }

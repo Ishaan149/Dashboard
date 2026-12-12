@@ -1,3 +1,5 @@
+import styles from './DayPlanner.module.css'
+
 export default function TimeBlock({ block, categories, isSelected, onResizeStart, onDragStart, pixelsPerMin, startHour }) {
   const top    = (block.startMinutes - startHour * 60) * pixelsPerMin
   const height = Math.max((block.endMinutes - block.startMinutes) * pixelsPerMin, 20)
@@ -6,31 +8,28 @@ export default function TimeBlock({ block, categories, isSelected, onResizeStart
 
   return (
     <div
+      className={isSelected ? `${styles.timeBlock} ${styles.timeBlockSelected}` : styles.timeBlock}
       onMouseDown={(e) => { if (e.button !== 0) return; onDragStart(e, block.id) }}
       style={{
+        '--cat-color': color,
         position: 'absolute',
         top:    `${top}px`,
         height: `${height}px`,
         left:   '68px',
         right:  '12px',
-        background: `color-mix(in srgb, ${color} 13%, transparent)`,
-        borderRadius: '6px',
         padding: '4px 8px',
         cursor: 'grab',
         boxSizing: 'border-box',
         overflow: 'hidden',
-        outline: isSelected ? `2px solid ${color}` : 'none',
-        outlineOffset: '1px',
         zIndex: isSelected ? 2 : 1,
         userSelect: 'none',
       }}
     >
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '3px', background: color }} />
+      <div className={styles.timeBlockStripe} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '3px' }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: '5px', minWidth: 0, paddingTop: '2px', paddingLeft: '5px' }}>
-        <span style={{
+        <span className={styles.timeBlockLabel} style={{
           fontSize: '13.5px',
           fontWeight: 500,
-          color: '#e2e8f0',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
@@ -53,7 +52,7 @@ export default function TimeBlock({ block, categories, isSelected, onResizeStart
           justifyContent: 'center',
         }}
       >
-        <div style={{ width: 24, height: 2, borderRadius: 1, background: `color-mix(in srgb, ${color} 40%, transparent)` }} />
+        <div className={styles.timeBlockGrip} style={{ width: 24, height: 2, borderRadius: 1 }} />
       </div>
     </div>
   )

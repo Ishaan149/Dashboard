@@ -1,6 +1,6 @@
 .content {
   min-height: 100%;
-  padding: 20px var(--page-gutter-desktop) 56px;
+  padding: 0 0 56px;
 }
 
 .view {
@@ -14,6 +14,11 @@
   min-height: 100%;
   margin: 0 auto;
   animation: fadeSlide 0.18s ease;
+}
+
+.viewOverview {
+  max-width: none;
+  width: 100%;
 }
 
 .viewTodo {
@@ -43,18 +48,10 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 1199px) {
-  .content { padding-inline: var(--space-5); }
-}
-
 @media (max-width: 767px) {
   .content {
-    padding: var(--space-4) var(--page-gutter-mobile) calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + var(--space-5));
+    padding: 0 0 calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + var(--space-5));
   }
 
   .viewFull { min-height: auto; }
-}
-
-@media (max-width: 479px) {
-  .content { padding-inline: 12px; }
 }
